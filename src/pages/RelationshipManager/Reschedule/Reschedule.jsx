@@ -81,10 +81,10 @@ const Reschedule = () => {
   ];
 
   const stats = [
-    { label: 'Total Pending', value: '24', trend: '+23% from last week', icon: '⏳', color: 'text-blue-600' },
-    { label: 'Approved Today', value: '156', trend: '+8% above target', icon: '✅', color: 'text-green-600' },
+    { label: 'Total Pending', value: '24', trend: '+23% from last week', icon: '⏳', color: 'text-[#4A6A27]' },
+    { label: 'Approved Today', value: '156', trend: '+8% above target', icon: '✅', color: 'text-[#8CC63F]' },
     { label: 'Urgent Requests', value: '5', trend: 'Active Req within 24h', icon: '⚠️', color: 'text-red-600' },
-    { label: 'Avg. Response Time', value: '4.2h', trend: 'Responding instantly', icon: '⏱️', color: 'text-orange-600' }
+    { label: 'Avg. Response Time', value: '4.2h', trend: 'Responding instantly', icon: '⏱️', color: 'text-[#4A6A27]' }
   ];
 
   const filteredRequests = requests.filter(req => {
@@ -130,7 +130,7 @@ const Reschedule = () => {
   const getStatusBadge = (status) => {
     const styles = {
       'Pending': { bg: 'bg-orange-100', text: 'text-orange-700', icon: '⏳' },
-      'Approved': { bg: 'bg-green-100', text: 'text-green-700', icon: '✓' },
+      'Approved': { bg: 'bg-[#E8F5E9]', text: 'text-[#2E7D32]', icon: '✓' },
       'Rejected': { bg: 'bg-red-100', text: 'text-red-700', icon: '✗' }
     };
     const style = styles[status] || styles.Pending;
@@ -157,13 +157,13 @@ const Reschedule = () => {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {stats.map((stat, idx) => (
-          <div key={idx} className="bg-white rounded-xl p-6 shadow-sm">
+          <div key={idx} className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-2xl">{stat.icon}</span>
+              <span className={`text-2xl ${stat.color}`}>{stat.icon}</span>
               <span className="text-sm text-gray-500">{stat.label}</span>
             </div>
             <div className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
-            <div className={`text-xs ${stat.trend.includes('Urgent') || stat.trend.includes('Active') ? 'text-red-600' : 'text-green-600'} flex items-center gap-1`}>
+            <div className={`text-xs ${stat.trend.includes('Urgent') || stat.trend.includes('Active') ? 'text-red-600' : 'text-[#8CC63F]'} flex items-center gap-1`}>
               {stat.trend.includes('%') && <span>↗</span>}
               {stat.trend}
             </div>
@@ -172,14 +172,14 @@ const Reschedule = () => {
       </div>
 
       {/* Tabs and Search */}
-      <div className="bg-white rounded-xl shadow-sm mb-6">
+      <div className="bg-white rounded-xl shadow-sm mb-6 border border-gray-200">
         <div className="border-b border-gray-200">
           <div className="flex gap-6 px-6">
             <button
               onClick={() => setActiveTab('all')}
               className={`py-4 border-b-2 font-medium text-sm transition ${
                 activeTab === 'all'
-                  ? 'border-blue-500 text-blue-600'
+                  ? 'border-[#8CC63F] text-[#4A6A27]'
                   : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -189,7 +189,7 @@ const Reschedule = () => {
               onClick={() => setActiveTab('pending')}
               className={`py-4 border-b-2 font-medium text-sm transition ${
                 activeTab === 'pending'
-                  ? 'border-blue-500 text-blue-600'
+                  ? 'border-[#8CC63F] text-[#4A6A27]'
                   : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -199,7 +199,7 @@ const Reschedule = () => {
               onClick={() => setActiveTab('approved')}
               className={`py-4 border-b-2 font-medium text-sm transition ${
                 activeTab === 'approved'
-                  ? 'border-blue-500 text-blue-600'
+                  ? 'border-[#8CC63F] text-[#4A6A27]'
                   : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -209,7 +209,7 @@ const Reschedule = () => {
               onClick={() => setActiveTab('rejected')}
               className={`py-4 border-b-2 font-medium text-sm transition ${
                 activeTab === 'rejected'
-                  ? 'border-blue-500 text-blue-600'
+                  ? 'border-[#8CC63F] text-[#4A6A27]'
                   : 'border-transparent text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -243,30 +243,30 @@ const Reschedule = () => {
       </div>
 
       {/* Requests Table */}
-      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-[#F0F7E6] border-b border-gray-200">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Request ID
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Session & Date
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Mode
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Requested By
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Reason
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
@@ -288,7 +288,7 @@ const Reschedule = () => {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-xl flex-shrink-0">
+                      <div className="w-10 h-10 bg-gradient-to-br from-[#8CC63F] to-[#4A6A27] rounded-full flex items-center justify-center text-xl text-white flex-shrink-0">
                         {request.requestedBy.avatar}
                       </div>
                       <div>
@@ -306,7 +306,7 @@ const Reschedule = () => {
                   <td className="px-6 py-4">
                     <button
                       onClick={() => handleViewRequest(request)}
-                      className="text-blue-500 hover:text-blue-700 font-medium text-sm"
+                      className="bg-[#8CC63F] hover:bg-[#7CB530] text-white px-4 py-2 rounded-lg text-sm font-medium transition"
                     >
                       View
                     </button>
@@ -316,12 +316,12 @@ const Reschedule = () => {
             </tbody>
           </table>
         </div>
-        <div className="px-6 py-4 border-t border-gray-200 flex justify-between items-center">
-          <div className="text-sm text-gray-600">
+        <div className="px-6 py-4 border-t border-gray-200 flex justify-between items-center bg-[#F0F7E6]">
+          <div className="text-sm text-[#4A6A27]">
             Showing 1 to 4 of 24 results
           </div>
           <div className="flex gap-2">
-            <button className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm font-medium">1</button>
+            <button className="px-3 py-1 bg-[#8CC63F] text-white rounded hover:bg-[#7CB530] text-sm font-medium">1</button>
             <button className="px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm font-medium">2</button>
             <button className="px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm font-medium">3</button>
             <button className="px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm font-medium">...</button>
@@ -331,24 +331,24 @@ const Reschedule = () => {
         </div>
       </div>
 
-      {/* Request Modal */}
+      {/* Request Modal with HIGH z-index */}
       {showRequestModal && selectedRequest && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[9999] p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            {/* Modal Header */}
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-8 py-5 flex justify-between items-start">
+            {/* Modal Header with theme colors */}
+            <div className="sticky top-0 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] px-8 py-5 flex justify-between items-start rounded-t-2xl">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <h2 className="text-2xl font-bold text-gray-900">Request Class Reschedule</h2>
-                  <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                  <h2 className="text-2xl font-bold text-white">Request Class Reschedule</h2>
+                  <span className="px-3 py-1 bg-white/20 text-white rounded-full text-xs font-semibold">
                     DRAFT REQUEST
                   </span>
-                  <span className="text-sm text-gray-600">Session ID: {selectedRequest.id}</span>
+                  <span className="text-sm text-white/90">Session ID: {selectedRequest.id}</span>
                 </div>
               </div>
               <button
                 onClick={() => setShowRequestModal(false)}
-                className="text-gray-400 hover:text-gray-600 transition"
+                className="text-white/80 hover:text-white transition"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -365,24 +365,24 @@ const Reschedule = () => {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-6 bg-gray-50 rounded-xl p-6">
+                <div className="grid grid-cols-2 gap-6 bg-[#F0F7E6] rounded-xl p-6">
                   <div>
-                    <div className="text-sm text-gray-600 mb-1">COURSE NAME</div>
+                    <div className="text-sm text-[#4A6A27] mb-1">COURSE NAME</div>
                     <div className="text-base font-semibold text-gray-900">{selectedRequest.courseName}</div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-600 mb-1">CURRENT SCHEDULE</div>
+                    <div className="text-sm text-[#4A6A27] mb-1">CURRENT SCHEDULE</div>
                     <div className="text-base font-semibold text-gray-900">{selectedRequest.currentSchedule}</div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-600 mb-1">TEACHING MODE</div>
+                    <div className="text-sm text-[#4A6A27] mb-1">TEACHING MODE</div>
                     <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <div className="w-2 h-2 bg-[#8CC63F] rounded-full"></div>
                       <span className="text-base font-semibold text-gray-900">{selectedRequest.teachingMode}</span>
                     </div>
                   </div>
                   <div>
-                    <div className="text-sm text-gray-600 mb-1">ASSIGNED TEACHER</div>
+                    <div className="text-sm text-[#4A6A27] mb-1">ASSIGNED TEACHER</div>
                     <div className="text-base font-semibold text-gray-900">{selectedRequest.assignedTeacher}</div>
                   </div>
                 </div>
@@ -401,14 +401,14 @@ const Reschedule = () => {
                   <span>👤</span>
                   Requested By
                 </h3>
-                <div className="flex items-center gap-4 bg-gray-50 rounded-xl p-6">
-                  <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-3xl flex-shrink-0">
+                <div className="flex items-center gap-4 bg-[#F0F7E6] rounded-xl p-6">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[#8CC63F] to-[#4A6A27] rounded-full flex items-center justify-center text-3xl text-white flex-shrink-0">
                     {selectedRequest.requestedBy.avatar}
                   </div>
                   <div>
                     <div className="text-xl font-bold text-gray-900 mb-1">{selectedRequest.requestedBy.name}</div>
                     <div className="text-sm text-gray-600">{selectedRequest.requestedBy.role}</div>
-                    <span className="inline-block mt-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                    <span className="inline-block mt-2 px-3 py-1 bg-[#8CC63F]/20 text-[#4A6A27] rounded-full text-xs font-semibold">
                       AUTO-FILLED
                     </span>
                   </div>
@@ -458,7 +458,7 @@ const Reschedule = () => {
               {/* Preferred New Schedule */}
               <div className="mb-8">
                 <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <Calendar className="w-5 h-5" />
+                  <Calendar className="w-5 h-5 text-[#8CC63F]" />
                   Preferred New Schedule
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
@@ -506,7 +506,7 @@ const Reschedule = () => {
                     </button>
                     <button
                       onClick={handleApprove}
-                      className="flex-1 px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
+                      className="flex-1 px-6 py-3 bg-[#8CC63F] hover:bg-[#7CB530] text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
                     >
                       <CheckCircle className="w-5 h-5" />
                       Approve Request
@@ -521,7 +521,7 @@ const Reschedule = () => {
                 </button>
                 <button
                   onClick={handleSubmitReschedule}
-                  className="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
+                  className="flex-1 px-6 py-3 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] hover:from-[#7CB530] hover:to-[#3D5920] text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
                 >
                   Submit Reschedule Request ➤
                 </button>

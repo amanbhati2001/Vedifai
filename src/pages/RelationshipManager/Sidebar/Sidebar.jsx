@@ -75,7 +75,7 @@ const Rmbar = () => {
   };
 
  const menuItems = [
-  { name: "Dashboard", icon: LayoutDashboard, path: "/ram/Rmboard" },
+  { name: "Dashboard", icon: LayoutDashboard, path: "/ram/" },
   { name: "Session", icon: BookOpen, path: "/ram/session" },
   { name: "Announcement", icon: Users, path: "/ram/announcement" },
   { name: "record ", icon: BarChart3, path: "/ram/record" },
@@ -86,8 +86,8 @@ const Rmbar = () => {
   { name: "Scholarship", icon: Award, path: "/ram/scholarship" },
   { name: "Reel", icon: DollarSign, path: "/ram/reel" },
   { name: "TeacherOnboard", icon: Shield, path: "/ram/teacheronboard" },
-  { name: "Relationship Manager", icon: UserCheck, path: "/admin/relationship-manager" },
-  { name: "Teacher Onboarding", icon: Users, path: "/admin/teacher-onboarding" },
+  { name: "Reschedule", icon: UserCheck, path: "/ram/reschedule" },
+  { name: "Attendance", icon: Users, path: "/ram/attendance" },
 ];
 
   // Animation variants

@@ -12,6 +12,8 @@ import TopPerformers from './Top/Top';
 import ReelsManagement from './Reel/Reeel';
 import TeacherOnboarding from './Onboarding/Onboarding';
 import Scholarship from './Scholarship/SCholarship';
+import Reschedule from './Reschedule/Reschedule';
+import Attendance from './Attendance/Attendance';
 function Ram() {
   return (
     <div className="sid-app-container">
@@ -22,7 +24,9 @@ function Ram() {
           <Routes>
             <Route path="/" element={<Rmboard />} />
             <Route path="/session" element={<Session />} />
+            <Route path="/attendance" element={<Attendance />} />
             <Route path="/scholarship" element={<Scholarship />} />
+            <Route path="/reschedule" element={<Reschedule />} />
             <Route path="/teacheronboard" element={<TeacherOnboarding />} />
             <Route path="/reel" element={<ReelsManagement />} />
             <Route path="/performance" element={<TopPerformers />} />

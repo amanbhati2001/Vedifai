@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Search, Filter, X, FileText, Calendar, Users, AlertCircle, ChevronDown, Edit, Trash2, Eye } from 'lucide-react';
+import { Search, Filter, X, FileText, Calendar, Users, AlertCircle, ChevronDown, Edit, Trash2, Eye, CheckCircle, UserCheck } from 'lucide-react';
 
 const Scholarship = () => {
   const [showEnrollModal, setShowEnrollModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [showViewModal, setShowViewModal] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [selectedForEdit, setSelectedForEdit] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -33,7 +34,7 @@ const Scholarship = () => {
     status: ''
   });
 
-  const students = [
+  const [students, setStudents] = useState([
     {
       id: 1,
       name: 'Alex Johnson',
@@ -51,7 +52,10 @@ const Scholarship = () => {
       scholarship: 'National Aptitude 43X',
       examDate: 'Oct 14, 2023',
       quartPercentage: '98.3%',
-      scholarshipEligible: '40% WAIVER'
+      scholarshipEligible: '40% WAIVER',
+      enrollmentDate: '',
+      batchEnrolled: '',
+      feePaid: ''
     },
     {
       id: 2,
@@ -70,7 +74,10 @@ const Scholarship = () => {
       scholarship: 'Science Excellence',
       examDate: 'Oct 12, 2023',
       quartPercentage: '95.5%',
-      scholarshipEligible: '30% WAIVER'
+      scholarshipEligible: '30% WAIVER',
+      enrollmentDate: 'Oct 20, 2023',
+      batchEnrolled: 'Fall 2024 - Batch A',
+      feePaid: '$8,400.00'
     },
     {
       id: 3,
@@ -89,7 +96,10 @@ const Scholarship = () => {
       scholarship: 'N/A',
       examDate: 'Oct 10, 2023',
       quartPercentage: '52.0%',
-      scholarshipEligible: 'NOT ELIGIBLE'
+      scholarshipEligible: 'NOT ELIGIBLE',
+      enrollmentDate: '',
+      batchEnrolled: '',
+      feePaid: ''
     },
     {
       id: 4,
@@ -108,15 +118,18 @@ const Scholarship = () => {
       scholarship: 'Arts Excellence',
       examDate: 'Oct 15, 2023',
       quartPercentage: '97.8%',
-      scholarshipEligible: '50% WAIVER'
+      scholarshipEligible: '50% WAIVER',
+      enrollmentDate: '',
+      batchEnrolled: '',
+      feePaid: ''
     }
-  ];
+  ]);
 
   const stats = [
-    { label: 'Total Appeared', value: '1,240', trend: '+12% from last month', icon: '👥', color: 'text-blue-600' },
-    { label: 'Passed', value: '980', trend: '+8% success rate', icon: '✅', color: 'text-green-600' },
-    { label: 'Enrolled', value: '750', trend: '+15% intake', icon: '📚', color: 'text-blue-600' },
-    { label: 'Pending Enrollment', value: '230', trend: '! Needs Action', icon: '⚠️', color: 'text-orange-600' }
+    { label: 'Total Appeared', value: '1,240', trend: '+12% from last month', icon: '👥', color: 'text-[#4A6A27]' },
+    { label: 'Passed', value: '980', trend: '+8% success rate', icon: '✅', color: 'text-[#8CC63F]' },
+    { label: 'Enrolled', value: '750', trend: '+15% intake', icon: '📚', color: 'text-[#4A6A27]' },
+    { label: 'Pending Approval', value: '230', trend: '! Needs Action', icon: '⚠️', color: 'text-orange-600' }
   ];
 
   const filteredStudents = students.filter(student => {
@@ -140,6 +153,22 @@ const Scholarship = () => {
     setShowEnrollModal(true);
   };
 
+  const handleApprove = (student) => {
+    setSelectedStudent(student);
+    setEnrollmentForm({
+      course: student.courseEligible,
+      batch: 'Fall 2024 - Batch A (Weekday)',
+      feePayable: '7,200.00',
+      notes: ''
+    });
+    setShowEnrollModal(true);
+  };
+
+  const handleView = (student) => {
+    setSelectedStudent(student);
+    setShowViewModal(true);
+  };
+
   const handleEdit = (student) => {
     setSelectedForEdit(student);
     setEditForm({
@@ -155,12 +184,31 @@ const Scholarship = () => {
   };
 
   const handleConfirmEnrollment = () => {
+    // Update student status to Enrolled
+    setStudents(prev => prev.map(student => 
+      student.id === selectedStudent.id 
+        ? { 
+            ...student, 
+            status: 'Enrolled',
+            enrollmentDate: 'Today',
+            batchEnrolled: enrollmentForm.batch,
+            feePaid: enrollmentForm.feePayable
+          }
+        : student
+    ));
+    
     console.log('Enrollment confirmed:', { student: selectedStudent, form: enrollmentForm });
     setShowEnrollModal(false);
     setSelectedStudent(null);
   };
 
   const handleSaveEdit = () => {
+    setStudents(prev => prev.map(student => 
+      student.id === selectedForEdit.id 
+        ? { ...student, ...editForm }
+        : student
+    ));
+    
     console.log('Student updated:', { student: selectedForEdit, form: editForm });
     setShowEditModal(false);
     setSelectedForEdit(null);
@@ -168,6 +216,7 @@ const Scholarship = () => {
 
   const handleDelete = () => {
     if (window.confirm(`Are you sure you want to delete ${selectedForEdit?.name}?`)) {
+      setStudents(prev => prev.filter(student => student.id !== selectedForEdit.id));
       console.log('Student deleted:', selectedForEdit);
       setShowEditModal(false);
       setSelectedForEdit(null);
@@ -184,7 +233,7 @@ const Scholarship = () => {
   const getStatusBadge = (status) => {
     const styles = {
       'Pending': 'bg-orange-100 text-orange-700',
-      'Enrolled': 'bg-blue-100 text-blue-700',
+      'Enrolled': 'bg-[#E8F5E9] text-[#2E7D32]',
       'Disqualified': 'bg-gray-100 text-gray-700'
     };
     return (
@@ -205,7 +254,7 @@ const Scholarship = () => {
   };
 
   return (
-    <div className="p-8 bg-gray-50 min-h-screen">
+    <div className="p-8 bg-gray-50 min-h-screen relative">
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Student Scholarship Enrollment</h1>
@@ -215,13 +264,13 @@ const Scholarship = () => {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {stats.map((stat, idx) => (
-          <div key={idx} className="bg-white rounded-xl p-6 shadow-sm">
+          <div key={idx} className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-2xl">{stat.icon}</span>
+              <span className={`text-2xl ${stat.color}`}>{stat.icon}</span>
               <span className="text-sm text-gray-500">{stat.label}</span>
             </div>
             <div className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
-            <div className={`text-xs ${stat.trend.includes('Needs Action') ? 'text-red-600' : 'text-green-600'} flex items-center gap-1`}>
+            <div className={`text-xs ${stat.trend.includes('Needs Action') ? 'text-red-600' : 'text-[#8CC63F]'} flex items-center gap-1`}>
               {stat.trend.includes('%') && <span>↗</span>}
               {stat.trend}
             </div>
@@ -230,7 +279,7 @@ const Scholarship = () => {
       </div>
 
       {/* Search and Filters */}
-      <div className="bg-white rounded-xl shadow-sm mb-6 p-4">
+      <div className="bg-white rounded-xl shadow-sm mb-6 p-4 border border-gray-200">
         <div className="flex flex-wrap gap-4 items-center mb-4">
           <div className="flex-1 min-w-[250px] relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
@@ -291,7 +340,7 @@ const Scholarship = () => {
 
           <button
             onClick={clearFilters}
-            className="px-4 py-2 text-blue-600 hover:text-blue-700 font-medium text-sm"
+            className="px-4 py-2 text-[#4A6A27] hover:text-[#8CC63F] font-medium text-sm"
           >
             Clear Filters
           </button>
@@ -299,30 +348,30 @@ const Scholarship = () => {
       </div>
 
       {/* Students Table */}
-      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-[#F0F7E6] border-b border-gray-200">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Student Name & ID
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Test Name
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Score
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Result
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Course Eligible
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#4A6A27] uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
@@ -332,7 +381,7 @@ const Scholarship = () => {
                 <tr key={student.id} className="hover:bg-gray-50 transition">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-xl flex-shrink-0">
+                      <div className="w-10 h-10 bg-gradient-to-br from-[#8CC63F] to-[#4A6A27] rounded-full flex items-center justify-center text-xl text-white flex-shrink-0">
                         {student.avatar}
                       </div>
                       <div>
@@ -360,13 +409,18 @@ const Scholarship = () => {
                     <div className="flex items-center gap-2">
                       {student.status === 'Pending' ? (
                         <button
-                          onClick={() => handleEnroll(student)}
-                          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+                          onClick={() => handleApprove(student)}
+                          className="bg-[#8CC63F] hover:bg-[#7CB530] text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2"
                         >
-                          Enroll
+                          <CheckCircle className="w-4 h-4" />
+                          Approve
                         </button>
                       ) : (
-                        <button className="text-blue-500 hover:text-blue-700 font-medium text-sm px-3 py-1 border border-blue-200 rounded-lg hover:bg-blue-50 transition">
+                        <button
+                          onClick={() => handleView(student)}
+                          className="bg-[#4A6A27] hover:bg-[#3D5920] text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2"
+                        >
+                          <Eye className="w-4 h-4" />
                           View
                         </button>
                       )}
@@ -383,12 +437,12 @@ const Scholarship = () => {
             </tbody>
           </table>
         </div>
-        <div className="px-6 py-4 border-t border-gray-200 flex justify-between items-center">
-          <div className="text-sm text-gray-600">
+        <div className="px-6 py-4 border-t border-gray-200 flex justify-between items-center bg-[#F0F7E6]">
+          <div className="text-sm text-[#4A6A27]">
             Showing 1 to 4 of 230 participants
           </div>
           <div className="flex gap-2">
-            <button className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm font-medium">1</button>
+            <button className="px-3 py-1 bg-[#8CC63F] text-white rounded hover:bg-[#7CB530] text-sm font-medium">1</button>
             <button className="px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm font-medium">2</button>
             <button className="px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm font-medium">3</button>
             <button className="px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 text-sm font-medium">›</button>
@@ -396,19 +450,216 @@ const Scholarship = () => {
         </div>
       </div>
 
-      {/* Enrollment Modal */}
+      {/* View Modal - HIGHEST z-index */}
+      {showViewModal && selectedStudent && (
+        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[9999] p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            {/* Modal Header */}
+            <div className="sticky top-0 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] px-8 py-5 flex justify-between items-center rounded-t-2xl z-10">
+              <div>
+                <h2 className="text-2xl font-bold text-white">Student Details</h2>
+                <p className="text-sm text-white/90 mt-1">View complete student information and enrollment details</p>
+              </div>
+              <button
+                onClick={() => setShowViewModal(false)}
+                className="text-white/80 hover:text-white transition"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="p-8">
+              {/* Student Card */}
+              <div className="bg-[#F0F7E6] rounded-xl p-6 mb-6">
+                <div className="flex items-start gap-6">
+                  <div className="w-24 h-24 bg-gradient-to-br from-[#8CC63F] to-[#4A6A27] rounded-xl flex items-center justify-center text-3xl text-white flex-shrink-0">
+                    {selectedStudent.avatar}
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <div className="text-xs text-[#4A6A27] font-semibold mb-1 uppercase tracking-wider">ENROLLED STUDENT</div>
+                        <h3 className="text-2xl font-bold text-gray-900 mb-1">{selectedStudent.name}</h3>
+                        <div className="text-sm text-gray-600 mb-4">{selectedStudent.studentId}</div>
+                      </div>
+                      <div className="flex gap-2">
+                        {getResultBadge(selectedStudent.result)}
+                        {getStatusBadge(selectedStudent.status)}
+                      </div>
+                    </div>
+                    
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 text-sm">
+                      <div>
+                        <div className="text-gray-500 font-medium">EMAIL</div>
+                        <div className="font-semibold text-gray-900">{selectedStudent.email}</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-500 font-medium">PHONE</div>
+                        <div className="font-semibold text-gray-900">{selectedStudent.phone}</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-500 font-medium">ENROLLMENT DATE</div>
+                        <div className="font-semibold text-[#4A6A27]">{selectedStudent.enrollmentDate || 'Not Enrolled'}</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-500 font-medium">BATCH</div>
+                        <div className="font-semibold text-gray-900">{selectedStudent.batchEnrolled || 'Not Assigned'}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Left Column - Test Results */}
+                <div className="space-y-6">
+                  <div className="bg-white border border-gray-200 rounded-xl p-6">
+                    <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                      <FileText className="w-5 h-5 text-[#8CC63F]" />
+                      Test Assessment Results
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <div className="text-sm text-gray-500">Test Name</div>
+                          <div className="font-semibold text-gray-900">{selectedStudent.testName}</div>
+                        </div>
+                        <div>
+                          <div className="text-sm text-gray-500">Exam Date</div>
+                          <div className="font-semibold text-gray-900">{selectedStudent.examDate}</div>
+                        </div>
+                        <div>
+                          <div className="text-sm text-gray-500">Score</div>
+                          <div className="font-semibold text-gray-900">{selectedStudent.score}</div>
+                        </div>
+                        <div>
+                          <div className="text-sm text-gray-500">Quart Percentage</div>
+                          <div className="font-semibold text-gray-900">{selectedStudent.quartPercentage}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-200 rounded-xl p-6">
+                    <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                      <UserCheck className="w-5 h-5 text-[#8CC63F]" />
+                      Scholarship Information
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-600">Scholarship Name</span>
+                        <span className="font-semibold text-gray-900">{selectedStudent.scholarship}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-600">Eligibility</span>
+                        <span className="font-bold text-[#8CC63F]">{selectedStudent.scholarshipEligible}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-gray-600">Global Rank</span>
+                        <span className="font-semibold text-blue-600">{selectedStudent.rank}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column - Enrollment Details */}
+                <div className="space-y-6">
+                  <div className="bg-white border border-gray-200 rounded-xl p-6">
+                    <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                      <Users className="w-5 h-5 text-[#8CC63F]" />
+                      Enrollment Details
+                    </h4>
+                    <div className="space-y-4">
+                      <div>
+                        <div className="text-sm font-semibold text-gray-700 mb-2">Course Enrolled</div>
+                        <div className="text-lg font-bold text-gray-900">{selectedStudent.courseEligible}</div>
+                      </div>
+                      
+                      {selectedStudent.status === 'Enrolled' && (
+                        <>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div>
+                              <div className="text-sm text-gray-500">Batch</div>
+                              <div className="font-semibold text-gray-900">{selectedStudent.batchEnrolled}</div>
+                            </div>
+                            <div>
+                              <div className="text-sm text-gray-500">Enrollment Date</div>
+                              <div className="font-semibold text-[#4A6A27]">{selectedStudent.enrollmentDate}</div>
+                            </div>
+                          </div>
+                          
+                          <div className="pt-4 border-t border-gray-200">
+                            <div className="text-sm font-semibold text-gray-700 mb-2">Fee Information</div>
+                            <div className="flex justify-between items-center">
+                              <div>
+                                <div className="text-sm text-gray-500">Original Fee</div>
+                                <div className="line-through text-gray-400">$12,000.00</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-sm text-gray-500">Scholarship</div>
+                                <div className="font-bold text-green-600">40% Waiver</div>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-sm text-gray-500">Fee Paid</div>
+                                <div className="text-2xl font-bold text-[#4A6A27]">{selectedStudent.feePaid}</div>
+                              </div>
+                            </div>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="bg-[#E8F5E9] border-2 border-[#C8E6C9] rounded-xl p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-sm font-semibold text-[#2E7D32]">CURRENT STATUS</div>
+                        <div className="text-2xl font-bold text-[#2E7D32]">{selectedStudent.status}</div>
+                      </div>
+                      <div className="text-4xl">
+                        {selectedStudent.status === 'Enrolled' ? '🎓' : '📋'}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3">
+                    <button
+                      onClick={() => setShowViewModal(false)}
+                      className="flex-1 px-6 py-3 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition"
+                    >
+                      Close
+                    </button>
+                    <button
+                      onClick={() => {
+                        setShowViewModal(false);
+                        handleEdit(selectedStudent);
+                      }}
+                      className="flex-1 px-6 py-3 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] hover:from-[#7CB530] hover:to-[#3D5920] text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
+                    >
+                      <Edit className="w-4 h-4" />
+                      Edit Student
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Enrollment/Approval Modal - HIGH z-index */}
       {showEnrollModal && selectedStudent && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[9998] p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-8 py-5 flex justify-between items-center">
+            <div className="sticky top-0 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] px-8 py-5 flex justify-between items-center rounded-t-2xl z-10">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">Student Scholarship Enrollment</h2>
-                <p className="text-sm text-gray-600 mt-1">Finalize enrollment and verify scholarship details for the candidate.</p>
+                <h2 className="text-2xl font-bold text-white">Approve Scholarship Enrollment</h2>
+                <p className="text-sm text-white/90 mt-1">Finalize enrollment and verify scholarship details for the candidate.</p>
               </div>
               <button
                 onClick={() => setShowEnrollModal(false)}
-                className="text-gray-400 hover:text-gray-600 transition"
+                className="text-white/80 hover:text-white transition"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -419,13 +670,13 @@ const Scholarship = () => {
                 {/* Left Column - Student Info */}
                 <div>
                   {/* Student Card */}
-                  <div className="bg-gray-50 rounded-xl p-6 mb-6">
+                  <div className="bg-[#F0F7E6] rounded-xl p-6 mb-6">
                     <div className="flex items-start gap-4">
-                      <div className="w-20 h-24 bg-gray-300 rounded-lg overflow-hidden flex-shrink-0">
-                        <img src="https://via.placeholder.com/80x96" alt="Student" className="w-full h-full object-cover" />
+                      <div className="w-20 h-24 bg-gradient-to-br from-[#8CC63F] to-[#4A6A27] rounded-lg flex items-center justify-center text-2xl text-white flex-shrink-0">
+                        {selectedStudent.avatar}
                       </div>
                       <div className="flex-1">
-                        <div className="text-xs text-blue-600 font-semibold mb-1">ACTIVE CANDIDATE</div>
+                        <div className="text-xs text-[#4A6A27] font-semibold mb-1">PENDING APPROVAL</div>
                         <h3 className="text-xl font-bold text-gray-900 mb-2">{selectedStudent.name}</h3>
                         <div className="text-sm text-gray-600 mb-1">{selectedStudent.studentId}</div>
                         
@@ -454,7 +705,7 @@ const Scholarship = () => {
                   {/* Test Results */}
                   <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
                     <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                      <FileText className="w-5 h-5 text-blue-600" />
+                      <FileText className="w-5 h-5 text-[#8CC63F]" />
                       Test Assessment Results
                     </h4>
                     <div className="space-y-3 text-sm">
@@ -474,10 +725,10 @@ const Scholarship = () => {
                   </div>
 
                   {/* Scholarship Eligibility */}
-                  <div className="bg-blue-50 border-2 border-blue-200 rounded-xl p-6">
+                  <div className="bg-[#E8F5E9] border-2 border-[#C8E6C9] rounded-xl p-6">
                     <div className="flex justify-between items-center">
-                      <div className="text-sm text-blue-700 font-semibold">SCHOLARSHIP ELIGIBLE</div>
-                      <div className="text-2xl font-bold text-blue-700">{selectedStudent.scholarshipEligible}</div>
+                      <div className="text-sm font-semibold text-[#2E7D32]">SCHOLARSHIP ELIGIBLE</div>
+                      <div className="text-2xl font-bold text-[#2E7D32]">{selectedStudent.scholarshipEligible}</div>
                     </div>
                   </div>
                 </div>
@@ -487,7 +738,7 @@ const Scholarship = () => {
                   {/* Enrollment Configuration */}
                   <div className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
                     <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                      <Users className="w-5 h-5 text-blue-600" />
+                      <Users className="w-5 h-5 text-[#8CC63F]" />
                       Enrollment Configuration
                     </h4>
                     
@@ -523,12 +774,12 @@ const Scholarship = () => {
                       <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-2">Fee Payable (Post Scholarship)</label>
                         <div className="relative">
-                          <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-blue-600 font-bold text-lg">$</span>
+                          <span className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#4A6A27] font-bold text-lg">$</span>
                           <input
                             type="text"
                             value={enrollmentForm.feePayable}
                             onChange={(e) => setEnrollmentForm({ ...enrollmentForm, feePayable: e.target.value })}
-                            className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8CC63F] focus:border-transparent text-lg font-bold text-blue-600"
+                            className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8CC63F] focus:border-transparent text-lg font-bold text-[#4A6A27]"
                           />
                         </div>
                         <div className="text-xs text-gray-500 mt-2">
@@ -564,10 +815,10 @@ const Scholarship = () => {
                     </button>
                     <button
                       onClick={handleConfirmEnrollment}
-                      className="flex-1 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
+                      className="flex-1 px-6 py-3 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] hover:from-[#7CB530] hover:to-[#3D5920] text-white rounded-lg font-medium transition flex items-center justify-center gap-2"
                     >
-                      <span>✓</span>
-                      Confirm Enrollment
+                      <CheckCircle className="w-4 h-4" />
+                      Approve & Enroll
                     </button>
                   </div>
                 </div>
@@ -577,12 +828,12 @@ const Scholarship = () => {
         </div>
       )}
 
-      {/* Edit/Delete Modal - Higher z-index */}
+      {/* Edit/Delete Modal - HIGHEST z-index */}
       {showEditModal && selectedForEdit && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[100] p-4">
+        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[9999] p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header with custom colors */}
-            <div className="sticky top-0 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] px-8 py-5 flex justify-between items-center rounded-t-2xl">
+            <div className="sticky top-0 bg-gradient-to-r from-[#8CC63F] to-[#4A6A27] px-8 py-5 flex justify-between items-center rounded-t-2xl z-10">
               <div>
                 <h2 className="text-2xl font-bold text-white">Edit Student Details</h2>
                 <p className="text-sm text-white/90 mt-1">Update student information and scholarship status</p>
@@ -695,7 +946,7 @@ const Scholarship = () => {
                     </button>
                     <button
                       onClick={() => setEditForm({ ...editForm, status: 'Enrolled' })}
-                      className={`px-4 py-3 rounded-lg border ${editForm.status === 'Enrolled' ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-gray-50 border-gray-200 text-gray-700'} hover:bg-blue-50 transition`}
+                      className={`px-4 py-3 rounded-lg border ${editForm.status === 'Enrolled' ? 'bg-[#E8F5E9] border-[#C8E6C9] text-[#2E7D32]' : 'bg-gray-50 border-gray-200 text-gray-700'} hover:bg-[#E8F5E9] transition`}
                     >
                       Enrolled
                     </button>
