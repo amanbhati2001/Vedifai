@@ -1,0 +1,129 @@
+.sel-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+
+/* Logo */
+
+.sel-logo img {
+    width: 120px;
+    margin-bottom: 30px;
+}
+
+
+/* Continue Button */
+
+.sel-btn-continue {
+    padding: 12px 35px;
+    border: 2px solid #8CC63F;
+    border-radius: 25px;
+    background: none;
+    color: #8CC63F;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.sel-btn-continue:hover {
+    background: #8CC63F;
+    color: #fff;
+}
+
+
+/* User Type Buttons */
+
+.sel-user-types {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.sel-btn-type {
+    padding: 12px 25px;
+    border: 2px solid #4a6a27;
+    border-radius: 10px;
+    background: none;
+    color: #4a6a27;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+}
+
+.sel-btn-type:hover {
+    background: #4a6a27;
+    color: #fff;
+}
+
+
+/* Bottom Image */
+
+.sel-bottom-img img {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+
+/* Website Link */
+
+.sel-website-link a {
+    color: #4a6a27;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.sel-website-link a:hover {
+    color: #8cc63f;
+}
+
+.edu-guide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.edu-guide-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4a6a27;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .edu-guide-text {
+        font-size: 1rem;
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .sel-user-types {
+        flex-direction: column;
+        gap: 15px;
+        width: 80%;
+    }
+    .sel-btn-type {
+        width: 100%;
+        border-radius: 30px;
+    }
+    .sel-btn-continue {
+        width: 44%;
+        padding: 8px 11px;
+    }
+    .sel-bottom-img img {
+        width: 80px;
+    }
+}

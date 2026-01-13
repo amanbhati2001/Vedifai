@@ -1,0 +1,187 @@
+.one-section {
+    max-width: 600px;
+    margin: 20px auto;
+    font-family: sans-serif;
+}
+
+
+/* Top Row */
+
+.one-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 10px;
+    background-color: #8CC63F;
+    margin-bottom: 20px;
+}
+
+.one-arrow {
+    cursor: pointer;
+    color: #f4f5f3;
+    display: flex;
+    align-self: center;
+    transition: all 0.3s ease;
+}
+
+.one-arrow:hover {
+    color: #8cc63f;
+}
+
+.one-header {
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+
+/* Step */
+
+.one-step {
+    margin-bottom: 20px;
+    padding: 16px;
+}
+
+.one-step-text {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #4a6a27;
+}
+
+.one-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.one-progress-fill {
+    width: 33%;
+    /* Step 1 of 3 */
+    height: 100%;
+    background: #4a6a27;
+    transition: width 0.4s ease;
+}
+
+
+/* Form */
+
+.one-form {
+    display: flex;
+    flex-direction: column;
+    padding: 17px;
+    gap: 15px;
+}
+
+.one-label {
+    font-weight: 600;
+    color: #4a6a27;
+}
+
+
+/* Elegant Selects */
+
+.one-select-wrapper {
+    position: relative;
+}
+
+.one-select-wrapper::after {
+    content: "▼";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #4a6a27;
+    font-size: 0.8rem;
+}
+
+.one-select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #8cc63f;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    appearance: none;
+}
+
+.one-select:hover {
+    border-color: #4a6a27;
+}
+
+.one-select:focus {
+    border-color: #4a6a27;
+    box-shadow: 0 2px 5px rgba(74, 106, 39, 0.2);
+}
+
+
+/* Buttons */
+
+.one-btns {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.one-btn {
+    flex: 1;
+    padding: 10px 0;
+    border: 2px solid #4a6a27;
+    border-radius: 5px;
+    background: none;
+    color: #4a6a27;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.one-btn:hover {
+    background: #4a6a27;
+    color: #fff;
+}
+
+
+/* Pagination */
+
+.one-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.one-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ccc;
+}
+
+.one-dot.active {
+    background: #4a6a27;
+}
+
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .one-btns {
+        flex-direction: row;
+    }
+    .one-top-row {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .one-header {
+        width: 100%;
+        text-align: center;
+    }
+}

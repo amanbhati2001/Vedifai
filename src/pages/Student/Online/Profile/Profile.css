@@ -1,0 +1,437 @@
+/* ===== TEACHER PROFILE STYLING ===== */
+
+.tp-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 16px 100px;
+    font-family: "Poppins", sans-serif;
+    background: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    gap: 32px;
+}
+
+
+/* Profile Section */
+
+.tp-profile-section {
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+    padding: 24px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.tp-profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #4a6a27;
+    object-fit: cover;
+    margin-bottom: 16px;
+}
+
+.tp-name {
+    font-size: 1.4rem;
+    color: #4a6a27;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.tp-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #8bc34a;
+    font-size: 0.95rem;
+    margin-top: 8px;
+}
+
+
+/* Edit Profile Button */
+
+.tp-edit-btn {
+    background: #4a6a27;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px auto 0;
+    transition: all 0.3s ease;
+}
+
+.tp-edit-btn:hover {
+    background: #3a551a;
+}
+
+
+/* Shortcuts */
+
+.tp-shortcuts {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 0;
+}
+
+.tp-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4a6a27;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.tp-shortcut-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tp-shortcut-item {
+    background: #8bc34a;
+    color: white;
+    border-radius: 12px;
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    border: none;
+    min-height: 70px;
+}
+
+.tp-shortcut-item:hover {
+    background: #4a6a27;
+}
+
+
+/* Help Section */
+
+.tp-help-section {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 0;
+}
+
+.tp-help-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    color: #4a6a27;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid #e9ecef;
+}
+
+.tp-help-item:hover {
+    background: #8bc34a;
+    color: white;
+}
+
+.tp-external {
+    margin-left: auto;
+    color: #4a6a27;
+    width: 18px;
+    height: 18px;
+}
+
+.tp-help-item:hover .tp-external {
+    color: white;
+}
+
+
+/* Bottom Nav */
+
+.tp-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #4a6a27;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 16px 0;
+    z-index: 1000;
+}
+
+.tp-nav-icon {
+    color: #c8e6c9;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tp-nav-icon:hover {
+    background: #8bc34a;
+    color: white;
+}
+
+.tp-nav-icon.active {
+    background: #8bc34a;
+    color: white;
+}
+
+
+/* Icons */
+
+.tp-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+
+/* Modal Styles */
+
+.tp-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.tp-modal-content {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.tp-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 24px 0;
+    margin-bottom: 20px;
+}
+
+.tp-modal-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #4a6a27;
+    margin: 0;
+}
+
+.tp-modal-close {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tp-modal-close:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.tp-modal-form {
+    padding: 0 24px 24px;
+}
+
+.tp-form-group {
+    margin-bottom: 20px;
+}
+
+.tp-form-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.tp-photo-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.tp-upload-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4a6a27;
+}
+
+.tp-upload-btn {
+    background: #f8f9fa;
+    color: #4a6a27;
+    border: 2px dashed #8bc34a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.tp-upload-btn:hover {
+    background: #8bc34a;
+    color: white;
+}
+
+.tp-file-input {
+    display: none;
+}
+
+.tp-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.tp-input-icon {
+    position: absolute;
+    left: 12px;
+    color: #8bc34a;
+    width: 20px;
+    height: 20px;
+}
+
+.tp-form-input {
+    width: 100%;
+    padding: 14px 14px 14px 42px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+.tp-form-input:focus {
+    outline: none;
+    border-color: #8bc34a;
+    background: white;
+}
+
+.tp-submit-btn {
+    width: 100%;
+    background: #4a6a27;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.tp-submit-btn:hover {
+    background: #3a551a;
+}
+
+
+/* Animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .tp-container {
+        padding: 70px 12px 100px;
+        gap: 24px;
+    }
+    .tp-shortcut-row {
+        gap: 10px;
+    }
+    .tp-shortcut-item {
+        font-size: 0.9rem;
+        padding: 16px 12px;
+        min-height: 60px;
+    }
+    .tp-profile-img {
+        width: 100px;
+        height: 100px;
+    }
+    .tp-profile-section {
+        padding: 20px;
+    }
+    .tp-bottom-nav {
+        padding: 14px 0;
+    }
+    .tp-nav-icon {
+        padding: 10px;
+        font-size: 22px;
+    }
+    .tp-modal-content {
+        margin: 10px;
+        max-height: 85vh;
+    }
+    .tp-modal-header {
+        padding: 20px 20px 0;
+    }
+    .tp-modal-form {
+        padding: 0 20px 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .tp-shortcut-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .tp-edit-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}

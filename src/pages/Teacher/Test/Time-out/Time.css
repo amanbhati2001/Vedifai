@@ -1,0 +1,122 @@
+.out-section {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    font-family: "Poppins", sans-serif;
+    background: #fff;
+    text-align: center;
+}
+
+
+/* Top Header */
+
+.out-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.out-heading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    width: 100%;
+    text-align: center;
+    color: #4a6a27;
+}
+
+.out-timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 5px;
+    padding: 0px 5px;
+}
+
+.out-label {
+    font-size: 0.95rem;
+    color: #333;
+    width: 50%;
+    text-align: start;
+}
+
+.out-time {
+    font-size: 1.2rem;
+    font-weight: 700;
+    width: 50%;
+    text-align: end;
+    color: #4a6a27;
+}
+
+
+/* Progress Bar */
+
+.out-progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #000;
+    border-radius: 5px;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.out-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+
+/* Message */
+
+.out-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #4a6a27;
+    margin-bottom: 15px;
+}
+
+.out-para {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+
+/* Button */
+
+.out-btn {
+    padding: 12px 40px;
+    border: 2px solid #4a6a27;
+    border-radius: 30px;
+    background: none;
+    color: #4a6a27;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.out-btn:hover {
+    background: #4a6a27;
+    color: #fff;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .out-top {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .out-heading {
+        font-size: 1.3rem;
+    }
+    .out-btn {
+        width: 100%;
+        border-radius: 8px;
+    }
+}

@@ -1,0 +1,304 @@
+/* ===== ENROLLED CLASSES STYLING ===== */
+
+.ec-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #ffffff;
+    font-family: "Poppins", sans-serif;
+    padding: 0;
+}
+
+
+/* Header Section */
+
+.ec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 20px 20px;
+    background: linear-gradient(135deg, #4a6a27 0%, #8bc34a 100%);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(74, 106, 39, 0.3);
+}
+
+.ec-back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.ec-back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.ec-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    flex: 1;
+}
+
+.ec-header-placeholder {
+    width: 44px;
+    visibility: hidden;
+}
+
+
+/* Classes List */
+
+.ec-classes-list {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.ec-class-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ec-class-card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    border-color: #8bc34a;
+}
+
+.ec-class-content {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 16px;
+    position: relative;
+}
+
+
+/* Class Icon */
+
+.ec-class-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ec-icon {
+    font-size: 1.8rem;
+    filter: brightness(0) invert(1);
+}
+
+
+/* Class Info */
+
+.ec-class-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ec-course-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.ec-professor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #718096;
+    font-size: 0.9rem;
+}
+
+.ec-professor-icon {
+    color: #8bc34a;
+    flex-shrink: 0;
+}
+
+.ec-professor-name {
+    font-weight: 500;
+}
+
+
+/* Chevron */
+
+.ec-chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8bc34a;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.ec-class-card:hover .ec-chevron {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+.ec-chevron-icon {
+    color: #4a6a27;
+}
+
+
+/* Bottom Padding */
+
+.ec-bottom-padding {
+    height: 20px;
+}
+
+
+/* Animation Keyframes */
+
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .ec-header {
+        padding: 70px 16px 16px;
+    }
+    .ec-title {
+        font-size: 1.3rem;
+    }
+    .ec-back-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .ec-classes-list {
+        padding: 16px;
+        gap: 14px;
+    }
+    .ec-class-content {
+        padding: 18px;
+        gap: 14px;
+    }
+    .ec-class-icon {
+        width: 55px;
+        height: 55px;
+    }
+    .ec-icon {
+        font-size: 1.6rem;
+    }
+    .ec-course-name {
+        font-size: 1rem;
+    }
+    .ec-professor {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ec-header {
+        padding: 60px 12px 12px;
+    }
+    .ec-title {
+        font-size: 1.2rem;
+    }
+    .ec-back-btn {
+        width: 36px;
+        height: 36px;
+    }
+    .ec-back-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+    .ec-classes-list {
+        padding: 12px;
+        gap: 12px;
+    }
+    .ec-class-content {
+        padding: 16px;
+        gap: 12px;
+    }
+    .ec-class-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+    }
+    .ec-icon {
+        font-size: 1.4rem;
+    }
+    .ec-course-name {
+        font-size: 0.95rem;
+    }
+    .ec-professor {
+        font-size: 0.8rem;
+    }
+    .ec-chevron svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (max-width: 320px) {
+    .ec-class-content {
+        padding: 14px;
+        gap: 10px;
+    }
+    .ec-class-icon {
+        width: 45px;
+        height: 45px;
+    }
+    .ec-course-name {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* Dark mode support */
+
+@media (prefers-color-scheme: dark) {
+    .ec-container {
+        background: #1a202c;
+    }
+    .ec-class-card {
+        background: #2d3748;
+        border-color: #4a5568;
+    }
+    .ec-course-name {
+        color: #e2e8f0;
+    }
+    .ec-professor {
+        color: #a0aec0;
+    }
+}

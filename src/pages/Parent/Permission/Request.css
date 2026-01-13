@@ -1,0 +1,354 @@
+/* ===== REQUEST PAGE STYLING ===== */
+
+.rq-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #ffffff;
+    font-family: "Poppins", sans-serif;
+    padding: 0;
+}
+
+/* Header */
+.rq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 20px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.rq-back-btn {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2d3748;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.rq-back-btn:hover {
+    background: #e9ecef;
+    border-color: #d1d5db;
+}
+
+.rq-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+    text-align: center;
+    flex: 1;
+}
+
+.rq-header-placeholder {
+    width: 44px;
+    visibility: hidden;
+}
+
+/* Form */
+.rq-form {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Form Groups */
+.rq-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rq-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 4px;
+}
+
+.rq-label-icon {
+    color: #4a6a27;
+}
+
+/* Input Fields */
+.rq-input,
+.rq-select,
+.rq-textarea {
+    padding: 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: "Poppins", sans-serif;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    color: #2d3748;
+}
+
+.rq-input:focus,
+.rq-select:focus,
+.rq-textarea:focus {
+    outline: none;
+    border-color: #4a6a27;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(74, 106, 39, 0.1);
+}
+
+.rq-input::placeholder,
+.rq-textarea::placeholder {
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+.rq-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234a6a27'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 48px;
+}
+
+.rq-textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+/* Submit Button */
+.rq-submit-btn {
+    background: #4a6a27;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 18px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(74, 106, 39, 0.3);
+}
+
+.rq-submit-btn:hover:not(:disabled) {
+    background: #3a551a;
+    box-shadow: 0 6px 20px rgba(74, 106, 39, 0.4);
+    transform: translateY(-2px);
+}
+
+.rq-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.rq-submit-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Animation for form elements */
+.rq-form-group {
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focus animations */
+.rq-input:focus,
+.rq-select:focus,
+.rq-textarea:focus {
+    animation: inputFocus 0.3s ease-out;
+}
+
+@keyframes inputFocus {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.01);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .rq-header {
+        padding: 70px 16px 16px;
+    }
+
+    .rq-title {
+        font-size: 1.3rem;
+    }
+
+    .rq-back-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .rq-form {
+        padding: 16px;
+        gap: 18px;
+    }
+
+    .rq-input,
+    .rq-select,
+    .rq-textarea {
+        padding: 14px;
+        font-size: 0.95rem;
+    }
+
+    .rq-submit-btn {
+        padding: 16px 20px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .rq-header {
+        padding: 60px 12px 12px;
+    }
+
+    .rq-title {
+        font-size: 1.2rem;
+    }
+
+    .rq-back-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .rq-back-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .rq-form {
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .rq-input,
+    .rq-select,
+    .rq-textarea {
+        padding: 12px;
+        font-size: 0.9rem;
+        border-radius: 10px;
+    }
+
+    .rq-label {
+        font-size: 0.9rem;
+    }
+
+    .rq-submit-btn {
+        padding: 14px 18px;
+        font-size: 0.95rem;
+        border-radius: 10px;
+    }
+
+    .rq-textarea {
+        min-height: 100px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .rq-container {
+        background: #1a202c;
+    }
+
+    .rq-header {
+        background: #2d3748;
+        border-bottom-color: #4a5568;
+    }
+
+    .rq-back-btn {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+
+    .rq-back-btn:hover {
+        background: #718096;
+    }
+
+    .rq-title {
+        color: #e2e8f0;
+    }
+
+    .rq-input,
+    .rq-select,
+    .rq-textarea {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+
+    .rq-input:focus,
+    .rq-select:focus,
+    .rq-textarea:focus {
+        background: #2d3748;
+        border-color: #4a6a27;
+    }
+
+    .rq-input::placeholder,
+    .rq-textarea::placeholder {
+        color: #a0aec0;
+    }
+
+    .rq-label {
+        color: #e2e8f0;
+    }
+}
+
+/* Custom scrollbar for textarea */
+.rq-textarea::-webkit-scrollbar {
+    width: 6px;
+}
+
+.rq-textarea::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.rq-textarea::-webkit-scrollbar-thumb {
+    background: #4a6a27;
+    border-radius: 3px;
+}
+
+.rq-textarea::-webkit-scrollbar-thumb:hover {
+    background: #3a551a;
+}

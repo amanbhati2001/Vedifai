@@ -1,0 +1,181 @@
+.wel-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    color: #fff;
+    text-align: center;
+    padding: 50px 20px;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.wel-container {
+    max-width: 750px;
+    width: 100%;
+}
+
+
+/* ========== Animated Heading ========== */
+
+.wel-heading {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    color: #4A6A27;
+    text-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    display: inline-block;
+}
+
+.wel-heading .char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: wel-slideIn 0.6s ease forwards;
+}
+
+.wel-heading .char:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.wel-heading .char:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.wel-heading .char:nth-child(3) {
+    animation-delay: 0.25s;
+}
+
+.wel-heading .char:nth-child(4) {
+    animation-delay: 0.35s;
+}
+
+.wel-heading .char:nth-child(5) {
+    animation-delay: 0.45s;
+}
+
+.wel-heading .char:nth-child(6) {
+    animation-delay: 0.55s;
+}
+
+.wel-heading .char:nth-child(7) {
+    animation-delay: 0.65s;
+}
+
+@keyframes wel-slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ========== Logo ========== */
+
+.wel-logo {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.wel-logo img {
+    width: 250px;
+    height: auto;
+    margin-bottom: 25px;
+    filter: drop-shadow(0px 0px 10px rgba(255, 255, 255, 0.4));
+    transition: transform 0.3s ease;
+}
+
+.wel-logo img:hover {
+    transform: scale(1.1);
+}
+
+
+/* ========== Subheading ========== */
+
+.wel-subheading {
+    font-size: 1.2rem;
+    color: #4A6A27;
+    margin-bottom: 15px;
+}
+
+
+/* ========== Button ========== */
+
+.wel-btn {
+    background: #8CC63F;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.wel-btn:hover {
+    background: #4A6A27;
+    color: #fff;
+    box-shadow: 0 0 15px rgb(222, 226, 223);
+    transform: translateY(-2px);
+}
+
+
+/* ========== Social Links ========== */
+
+.wel-socials {
+    margin: 40px 0 0px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.wel-socials a {
+    color: #cde0ff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.wel-socials a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+
+/* ========== Website Link ========== */
+
+.wel-link {
+    color: #4A6A27;
+    text-decoration: none;
+    font-size: 1rem;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.wel-link:hover {
+    color: #579713;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+
+/* ========== Responsive ========== */
+
+@media (max-width: 768px) {
+    .wel-heading {
+        font-size: 2.8rem;
+    }
+    .wel-btn {
+        padding: 10px 24px;
+    }
+}

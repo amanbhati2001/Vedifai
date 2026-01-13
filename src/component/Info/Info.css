@@ -1,0 +1,502 @@
+/* ===== STUDENT PROFILE STYLING ===== */
+
+.info-container {
+    min-height: 100vh;
+    background: #fff;
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* Header */
+
+.info-header {
+    background: #4a6a27;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.info-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.info-back-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.info-back-icon {
+    color: #ffffff;
+    width: 24px;
+    height: 24px;
+}
+
+.info-title {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.info-header-placeholder {
+    width: 40px;
+}
+
+
+/* Content */
+
+.info-content {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* Cards */
+
+.info-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); */
+    transition: all 0.3s ease;
+}
+
+.info-card:hover {
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); */
+}
+
+.info-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #4a6a27;
+    margin: 0 0 16px 0;
+}
+
+.info-card-icon {
+    width: 20px;
+    height: 20px;
+}
+
+
+/* Profile Card */
+
+.info-profile-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    /* box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); */
+    text-align: center;
+}
+
+.info-photo-section {
+    margin-bottom: 16px;
+}
+
+.info-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #8bc34a;
+    /* box-shadow: 0 4px 12px rgba(139, 195, 74, 0.3); */
+}
+
+.info-basic-details {
+    space-y: 12px;
+}
+
+.info-name-section {
+    margin-bottom: 12px;
+}
+
+.info-student-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 8px 0;
+}
+
+.info-id {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.info-id-icon {
+    width: 16px;
+    height: 16px;
+    color: #4a6a27;
+}
+
+.info-class-performance {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.info-class {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1rem;
+    color: #6b7280;
+}
+
+.info-class-icon {
+    width: 18px;
+    height: 18px;
+    color: #8bc34a;
+}
+
+.info-performance {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.info-performance.excellent {
+    background: #ffff;
+    color: #065f46;
+}
+
+.info-performance.good {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.info-performance.average {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+
+/* Details Grid */
+
+.info-details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.info-detail-item {
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.info-detail-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-detail-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.info-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.info-detail-icon {
+    width: 16px;
+    height: 16px;
+    color: #4a6a27;
+}
+
+.info-detail-header span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.info-detail-value {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1f2937;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+
+/* Buttons */
+
+.info-call-btn,
+.info-email-btn,
+.info-contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: fit-content;
+}
+
+.info-call-btn {
+    background: #4a6a27;
+    color: #ffffff;
+}
+
+.info-call-btn:hover {
+    background: #8bc34a;
+    transform: translateY(-1px);
+}
+
+.info-email-btn {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+.info-email-btn:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+.info-contact-btn {
+    background: #6b7280;
+    color: #ffffff;
+}
+
+.info-contact-btn:hover {
+    background: #4b5563;
+    transform: translateY(-1px);
+}
+
+.info-btn-icon {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* Academic Content */
+
+.info-academic-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.info-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #4a6a27;
+    margin: 0 0 12px 0;
+}
+
+.info-subjects-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.info-subject {
+    background: #e8f5e8;
+    color: #4a6a27;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.info-stats-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-stat {
+    text-align: center;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.info-stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.info-stat-value {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4a6a27;
+}
+
+
+/* Parents Grid */
+
+.info-parents-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.info-parent-card {
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.info-parent-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-parent-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.info-parent-icon {
+    width: 16px;
+    height: 16px;
+    color: #4a6a27;
+}
+
+.info-parent-role {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.info-parent-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.info-parent-contact {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.info-contact-icon {
+    width: 14px;
+    height: 14px;
+    color: #6b7280;
+}
+
+.info-parent-contact span {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+
+/* Personal Grid */
+
+.info-personal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.info-personal-item {
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.info-personal-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-personal-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.info-personal-value {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .info-content {
+        padding: 16px 12px;
+    }
+    .info-academic-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .info-parents-grid {
+        grid-template-columns: 1fr;
+    }
+    .info-personal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-card {
+        padding: 16px;
+    }
+    .info-profile-card {
+        padding: 20px;
+    }
+    .info-photo {
+        width: 80px;
+        height: 80px;
+    }
+    .info-student-name {
+        font-size: 1.2rem;
+    }
+    .info-details-grid,
+    .info-parents-grid,
+    .info-personal-grid {
+        grid-template-columns: 1fr;
+    }
+}

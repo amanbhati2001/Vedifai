@@ -1,0 +1,520 @@
+/* ===== RECHARGE PAGE STYLING ===== */
+
+.rc-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f8f9fa;
+    font-family: "Poppins", sans-serif;
+    padding: 0;
+}
+
+
+/* Header */
+
+.rc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 20px 20px;
+    background: linear-gradient(135deg, #4a6a27 0%, #8bc34a 100%);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(74, 106, 39, 0.3);
+}
+
+.rc-back-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.rc-back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.rc-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    flex: 1;
+}
+
+.rc-header-placeholder {
+    width: 44px;
+    visibility: hidden;
+}
+
+
+/* Balance Card */
+
+.rc-balance-card {
+    background: linear-gradient(135deg, #4a6a27 0%, #8bc34a 100%);
+    margin: 20px;
+    border-radius: 20px;
+    padding: 24px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(74, 106, 39, 0.3);
+}
+
+.rc-balance-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rc-balance-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rc-balance-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.rc-balance-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+}
+
+.rc-balance-validity {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.rc-balance-icon {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    padding: 16px;
+    backdrop-filter: blur(10px);
+}
+
+
+/* Sections */
+
+.rc-section {
+    padding: 0 20px;
+    margin-bottom: 24px;
+}
+
+.rc-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.rc-section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+}
+
+.rc-section-subtitle {
+    font-size: 0.9rem;
+    color: #718096;
+    margin: 0 0 16px 0;
+}
+
+.rc-info-icon {
+    color: #8bc34a;
+}
+
+.rc-history-count {
+    font-size: 0.8rem;
+    color: #718096;
+    background: #e9ecef;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+
+/* Upcoming Recharges */
+
+.rc-upcoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rc-upcoming-item {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #8bc34a;
+}
+
+.rc-upcoming-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.rc-upcoming-icon {
+    background: #f0f7e9;
+    border-radius: 12px;
+    padding: 12px;
+    color: #4a6a27;
+}
+
+.rc-upcoming-info {
+    flex: 1;
+}
+
+.rc-upcoming-type {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 4px 0;
+}
+
+.rc-upcoming-date {
+    font-size: 0.85rem;
+    color: #718096;
+    margin: 0;
+}
+
+.rc-upcoming-amount {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4a6a27;
+}
+
+.rc-upcoming-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    color: #ed8936;
+    background: #fef5eb;
+    padding: 6px 12px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+
+/* Plan Card */
+
+.rc-plan-card {
+    background: white;
+    margin: 0 20px 24px;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+.rc-plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.rc-plan-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+}
+
+.rc-plan-badge {
+    background: #4a6a27;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.rc-plan-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.rc-plan-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.rc-plan-item:last-child {
+    border-bottom: none;
+}
+
+.rc-plan-label {
+    font-size: 0.9rem;
+    color: #718096;
+}
+
+.rc-plan-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.rc-recharge-btn {
+    background: linear-gradient(135deg, #4a6a27 0%, #8bc34a 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.rc-recharge-btn:hover {
+    box-shadow: 0 8px 25px rgba(74, 106, 39, 0.4);
+}
+
+
+/* History List */
+
+.rc-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rc-history-item {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.rc-history-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.rc-history-icon {
+    background: #f0f7e9;
+    border-radius: 12px;
+    padding: 12px;
+    color: #4a6a27;
+}
+
+.rc-history-info {
+    flex: 1;
+}
+
+.rc-history-amount {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 4px 0;
+}
+
+.rc-history-date {
+    font-size: 0.85rem;
+    color: #718096;
+    margin: 0 0 2px 0;
+}
+
+.rc-history-mode {
+    font-size: 0.8rem;
+    color: #8bc34a;
+    margin: 0;
+    font-weight: 500;
+}
+
+.rc-history-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.rc-status-completed {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: #38a169;
+    background: #f0fff4;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.rc-transaction-id {
+    font-size: 0.7rem;
+    color: #a0aec0;
+}
+
+
+/* Modal */
+
+.rc-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.rc-modal-content {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.rc-modal-icon {
+    background: linear-gradient(135deg, #4a6a27 0%, #8bc34a 100%);
+    border-radius: 50%;
+    padding: 20px;
+    color: white;
+    margin: 0 auto 20px;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rc-modal-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 12px 0;
+}
+
+.rc-modal-message {
+    font-size: 0.95rem;
+    color: #718096;
+    line-height: 1.5;
+    margin: 0 0 24px 0;
+}
+
+.rc-loading-bar {
+    height: 4px;
+    background: linear-gradient(135deg, #4a6a27 0%, #8bc34a 100%);
+    border-radius: 2px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .rc-header {
+        padding: 70px 16px 16px;
+    }
+    .rc-title {
+        font-size: 1.3rem;
+    }
+    .rc-back-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .rc-balance-card,
+    .rc-section,
+    .rc-plan-card {
+        margin: 16px;
+    }
+    .rc-balance-amount {
+        font-size: 2.2rem;
+    }
+    .rc-section-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .rc-header {
+        padding: 60px 12px 12px;
+    }
+    .rc-title {
+        font-size: 1.2rem;
+    }
+    .rc-back-btn {
+        width: 36px;
+        height: 36px;
+    }
+    .rc-back-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+    .rc-balance-card,
+    .rc-section,
+    .rc-plan-card {
+        margin: 12px;
+        padding: 20px;
+    }
+    .rc-balance-amount {
+        font-size: 2rem;
+    }
+    .rc-upcoming-content,
+    .rc-history-content {
+        gap: 12px;
+    }
+    .rc-modal-content {
+        padding: 32px 24px;
+        margin: 10px;
+    }
+}
+
+
+/* Animation Keyframes */
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+
+/* Hover Effects */
+
+.rc-upcoming-item:hover,
+.rc-history-item:hover,
+.rc-plan-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}

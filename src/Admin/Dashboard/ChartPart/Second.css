@@ -1,0 +1,531 @@
+/* Modal System */
+
+.ann-modal-system {
+    padding: 2rem;
+}
+
+.ann-action-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.ann-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.ann-course-btn {
+    background: linear-gradient(135deg, #8CC63F, #4A6A27);
+    color: white;
+    box-shadow: 0 4px 12px rgba(140, 198, 63, 0.3);
+}
+
+.ann-course-btn:hover {
+    box-shadow: 0 6px 20px rgba(140, 198, 63, 0.4);
+}
+
+.ann-announcement-btn {
+    background: white;
+    color: #4A6A27;
+    border: 2px solid #8CC63F;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ann-announcement-btn:hover {
+    background: #8CC63F;
+    color: white;
+}
+
+
+/* Modal Overlay */
+
+.ann-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 1rem;
+}
+
+
+/* Modal Content */
+
+.ann-modal-content {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.ann-announcement-modal {
+    max-width: 1000px;
+}
+
+
+/* Modal Header */
+
+.ann-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 2rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.ann-modal-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ann-modal-title-icon {
+    color: #8CC63F;
+}
+
+.ann-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.ann-close-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.ann-close-btn:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+
+/* Form Styles */
+
+.ann-form {
+    padding: 1.5rem 2rem 2rem;
+}
+
+.ann-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.ann-form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.ann-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ann-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+
+.ann-input,
+.ann-select,
+.ann-textarea {
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.ann-input:focus,
+.ann-select:focus,
+.ann-textarea:focus {
+    outline: none;
+    border-color: #8CC63F;
+    box-shadow: 0 0 0 3px rgba(140, 198, 63, 0.1);
+}
+
+.ann-textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+
+/* Upload Section */
+
+.ann-upload-section {
+    margin-bottom: 2rem;
+}
+
+.ann-upload-area {
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #fafafa;
+}
+
+.ann-upload-area:hover {
+    border-color: #8CC63F;
+    background: #f8fafc;
+}
+
+.ann-upload-icon {
+    color: #9ca3af;
+    margin: 0 auto 1rem;
+}
+
+.ann-upload-text p {
+    margin: 0.25rem 0;
+    color: #6b7280;
+}
+
+.ann-upload-subtext {
+    font-size: 0.9rem;
+}
+
+.ann-browse-btn {
+    display: inline-block;
+    background: #8CC63F;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.ann-browse-btn:hover {
+    background: #4A6A27;
+}
+
+.ann-file-input {
+    display: none;
+}
+
+.ann-file-name {
+    font-size: 0.85rem;
+    color: #059669;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+
+/* Radio Buttons */
+
+.ann-radio-group {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.ann-radio-group.ann-vertical {
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ann-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+.ann-radio {
+    display: none;
+}
+
+.ann-radio-custom {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #d1d5db;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.ann-radio:checked+.ann-radio-custom {
+    border-color: #8CC63F;
+    background: #8CC63F;
+}
+
+.ann-radio:checked+.ann-radio-custom::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* Toggle Switch */
+
+.ann-toggle-group {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ann-toggle-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.ann-toggle-label:hover {
+    background: #f9fafb;
+}
+
+.ann-toggle-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.ann-toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+}
+
+.ann-toggle-input {
+    display: none;
+}
+
+.ann-toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #d1d5db;
+    border-radius: 24px;
+    transition: all 0.3s ease;
+}
+
+.ann-toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: all 0.3s ease;
+}
+
+.ann-toggle-input:checked+.ann-toggle-slider {
+    background: #8CC63F;
+}
+
+.ann-toggle-input:checked+.ann-toggle-slider::before {
+    transform: translateX(20px);
+}
+
+
+/* Announcement Grid */
+
+.ann-announcement-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.ann-left-column,
+.ann-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ann-schedule-fields {
+    margin-top: 0.5rem;
+}
+
+
+/* Buttons */
+
+.ann-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.ann-multiple-actions {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ann-action-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.ann-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.ann-btn-primary {
+    background: #8CC63F;
+    color: white;
+}
+
+.ann-btn-primary:hover {
+    background: #4A6A27;
+    transform: translateY(-1px);
+}
+
+.ann-btn-secondary {
+    background: #6b7280;
+    color: white;
+}
+
+.ann-btn-secondary:hover {
+    background: #374151;
+}
+
+.ann-btn-outline {
+    background: white;
+    color: #374151;
+    border: 2px solid #d1d5db;
+}
+
+.ann-btn-outline:hover {
+    border-color: #8CC63F;
+    color: #8CC63F;
+}
+
+
+/* Responsive Design */
+
+@media (min-width: 768px) {
+    .ann-form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .ann-form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+    .ann-announcement-grid {
+        grid-template-columns: 1.5fr 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .ann-action-buttons {
+        flex-direction: column;
+    }
+    .ann-action-btn {
+        min-width: auto;
+        width: 100%;
+        justify-content: center;
+    }
+    .ann-modal-content {
+        margin: 1rem;
+        max-height: 95vh;
+    }
+    .ann-modal-header {
+        padding: 1.5rem 1.5rem 1rem;
+    }
+    .ann-form {
+        padding: 1rem 1.5rem 1.5rem;
+    }
+    .ann-upload-area {
+        padding: 2rem 1rem;
+    }
+    .ann-modal-actions {
+        flex-direction: column;
+    }
+    .ann-multiple-actions {
+        gap: 1rem;
+    }
+    .ann-action-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    .ann-btn {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .ann-modal-system {
+        padding: 1rem;
+    }
+    .ann-modal-overlay {
+        padding: 0.5rem;
+    }
+    .ann-modal-content {
+        margin: 0.5rem;
+        border-radius: 12px;
+    }
+    .ann-modal-header {
+        padding: 1.25rem 1.25rem 0.75rem;
+    }
+    .ann-form {
+        padding: 0.75rem 1.25rem 1.25rem;
+    }
+    .ann-radio-group {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

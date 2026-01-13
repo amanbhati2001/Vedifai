@@ -1,0 +1,148 @@
+/* Sticky Header */
+
+.header-main {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* Logo */
+
+.header-logo img {
+    width: 120px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.header-logo img:hover {
+    transform: scale(1.05);
+}
+
+
+/* Search Bar */
+
+.header-search {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.header-search-wrapper {
+    display: flex;
+    align-items: center;
+    border: 2px solid #8cc63f;
+    border-radius: 8px;
+    padding: 5px 10px;
+    width: 100%;
+    max-width: 500px;
+    background: #fff;
+    transition: all 0.3s ease;
+}
+
+.header-search-wrapper:focus-within {
+    border-color: #4a6a27;
+    box-shadow: 0 0 5px rgba(74, 106, 39, 0.5);
+}
+
+.header-search-icon {
+    color: #4a6a27;
+    margin-right: 8px;
+}
+
+.header-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px;
+    font-size: 1rem;
+    border-radius: 5px;
+    /* slightly rounded inside wrapper */
+    background: transparent;
+}
+
+
+/* Chat Icon */
+
+.header-chat {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #4a6a27;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.header-chat:hover {
+    background: #8cc63f;
+}
+
+.header-chat-icon {
+    color: #fff;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        /* keep all in a row */
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .header-logo img {
+        width: 100px;
+    }
+    .header-search-wrapper {
+        max-width: 60%;
+        /* smaller search bar */
+    }
+    .header-chat {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-container {
+        gap: 8px;
+        padding: 10px 5px;
+    }
+    .header-logo img {
+        width: 90px;
+    }
+    .header-search-wrapper {
+        max-width: 94%;
+    }
+    .header-chat {
+        width: 35px;
+        height: 35px;
+    }
+    .header-search {
+        display: block;
+    }
+    .header-search-input {
+        font-size: 0.9rem;
+        width: 100%;
+        padding: 6px;
+    }
+}

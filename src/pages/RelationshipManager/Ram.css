@@ -1,0 +1,36 @@
+
+.sid-app-container {
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.sid-main-content {
+    margin-top: 70px;
+    margin-left: 240px;
+    min-height: calc(100vh - 70px);
+    transition: margin-left 0.3s ease;
+}
+
+.sid-content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sid-content-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    border-left: 4px solid var(--sid-primary);
+}
+
+@media (max-width: 767px) {
+    .sid-main-content {
+        margin-left: 0;
+    }
+}
+th,
+ td {
+  white-space: nowrap!important; /* prevents breaking */
+  text-align: center;
+}

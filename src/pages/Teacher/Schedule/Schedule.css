@@ -1,0 +1,428 @@
+/* ===== SCHEDULE STYLING ===== */
+
+.sch-container {
+  min-height: 100vh;
+  background: #f8f9fa;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+/* Header */
+.sch-header {
+  background: #4a6a27;
+  padding: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.sch-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.sch-back-btn {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.sch-back-icon {
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+}
+
+.sch-title {
+  color: #ffffff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.sch-header-placeholder {
+  width: 40px;
+}
+
+/* Tabs */
+.sch-tabs {
+  display: flex;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.sch-tab {
+  flex: 1;
+  padding: 16px 8px;
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.sch-tab.active {
+  color: #4a6a27;
+  font-weight: 600;
+}
+
+.sch-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #4a6a27;
+}
+
+.sch-tab:hover {
+  color: #4a6a27;
+}
+
+/* Content */
+.sch-content {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px 16px 80px;
+}
+
+.sch-section-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #4a6a27;
+  margin-bottom: 16px;
+}
+
+/* Session Cards */
+.sch-classes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sch-session-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #8bc34a;
+  transition: all 0.3s ease;
+}
+
+.sch-session-card.tomorrow {
+  border-left-color: #ffa000;
+  background: linear-gradient(135deg, #fff8e1, #ffffff);
+}
+
+.sch-session-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.sch-session-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.sch-date-badge, .sch-time-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #f8f9fa;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #4a6a27;
+}
+
+.sch-date-icon, .sch-clock-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Session Main Content */
+.sch-session-main {
+  space-y: 12px;
+}
+
+.sch-student-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sch-user-icon {
+  color: #4a6a27;
+  width: 20px;
+  height: 20px;
+}
+
+.sch-student-info h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.sch-grade {
+  margin: 2px 0 0 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.sch-subject-section {
+  margin-bottom: 12px;
+}
+
+.sch-subject {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4a6a27;
+}
+
+.sch-duration {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.sch-address-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.sch-location-icon {
+  color: #ef4444;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.sch-address {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Session Actions */
+.sch-session-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.sch-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  justify-content: center;
+  min-width: 80px;
+}
+
+.sch-call-btn {
+  background: #e8f5e8;
+  color: #4a6a27;
+}
+
+.sch-navigate-btn {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.sch-profile-btn {
+  background: #4a6a27;
+  color: #ffffff;
+  justify-content: space-between;
+}
+
+.sch-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.sch-action-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.sch-arrow-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Weekly Schedule */
+.sch-weekly-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sch-day-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sch-day-header {
+  background: linear-gradient(135deg, #4a6a27, #8bc34a);
+  padding: 16px;
+  color: #ffffff;
+}
+
+.sch-day-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.sch-day-date {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.sch-day-sessions {
+  padding: 16px;
+}
+
+.sch-weekly-session {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.sch-weekly-session:last-child {
+  margin-bottom: 0;
+}
+
+.sch-weekly-time {
+  background: #4a6a27;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 70px;
+  text-align: center;
+}
+
+.sch-weekly-details {
+  flex: 1;
+}
+
+.sch-weekly-student {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 2px 0;
+}
+
+.sch-weekly-subject {
+  font-size: 0.85rem;
+  color: #4a6a27;
+  margin: 0 0 2px 0;
+  font-weight: 500;
+}
+
+.sch-weekly-address {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Bottom Navigation */
+.sch-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #4a6a27;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 0;
+  z-index: 1000;
+}
+
+.sch-nav-icon {
+  color: #c8e6c9;
+  font-size: 22px;
+  transition: all 0.3s ease;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sch-nav-icon:hover {
+  background: #8bc34a;
+  color: #ffffff;
+}
+
+.sch-nav-icon.active {
+  background: #8bc34a;
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .sch-content {
+    padding: 16px 12px 80px;
+  }
+  
+  .sch-session-card {
+    padding: 16px;
+  }
+  
+  .sch-session-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .sch-session-actions {
+    flex-direction: column;
+  }
+  
+  .sch-action-btn {
+    flex: none;
+  }
+}

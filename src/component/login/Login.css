@@ -1,0 +1,159 @@
+/* Section */
+
+.log-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    padding: 20px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+
+/* Logo */
+
+.log-logo img {
+    width: 120px;
+    margin-bottom: 10px;
+}
+
+
+/* Form */
+
+.log-form {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 30px 25px;
+    border-radius: 15px;
+}
+
+
+/* Input */
+
+.log-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.log-input-group label {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    text-align: start;
+    color: #4a6a27;
+}
+
+.log-input-group input {
+    border: none;
+    border-bottom: 2px solid #8cc63f;
+    padding: 10px 0;
+    font-size: 1rem;
+    outline: none;
+}
+
+.log-input-group input::placeholder {
+    color: rgba(74, 106, 39, 0.5);
+}
+
+
+/* Send OTP button */
+
+.log-btn {
+    background: #8cc63f;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.log-btn:hover {
+    background: #4a6a27;
+}
+
+
+/* OR separator */
+
+.log-or {
+    margin: 25px 0;
+    font-weight: 600;
+    color: #4a6a27;
+}
+
+.log-or span {
+    padding: 0 10px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+
+/* Google button */
+
+.log-google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    padding: 10px 15px;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.log-google-btn img {
+    width: 50px;
+    height: 50px;
+    transition: all 0.5s ease;
+}
+
+.log-google-btn img:hover {
+    transform: scale(1.3);
+}
+
+
+/* Footer */
+
+.log-footer {
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: #4a6a27;
+}
+
+.log-footer a {
+    color: #4a6a27;
+    font-weight: 600;
+    text-decoration: underline;
+    margin: 0 3px;
+}
+
+.log-footer a:hover {
+    color: #8cc63f;
+}
+
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .log-form {
+        padding: 25px 20px;
+    }
+    .log-btn,
+    .log-google-btn {
+        font-size: 0.95rem;
+        padding: 10px;
+    }
+    .log-logo img {
+        width: 100px;
+    }
+}

@@ -1,0 +1,125 @@
+.profRev-container {
+    width: 100%;
+    min-height: 80vh;
+    background: #fff;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.profRev-heading {
+    font-size: 26px;
+    font-weight: 600;
+    color: #4a6a27;
+    margin-bottom: 10px;
+}
+
+.profRev-msg {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+
+/* Timer container */
+
+.profRev-timer {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.profRev-timeBox {
+    background: #f2fff2;
+    padding: 20px 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    transition: all 0.3s ease;
+}
+
+.profRev-timeBox:hover {
+    transform: translateY(-5px);
+}
+
+.profRev-timeNum {
+    font-size: 28px;
+    font-weight: 700;
+    color: #8cc63f;
+}
+
+.profRev-timeLabel {
+    font-size: 12px;
+    color: #4a6a27;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/* Assistance */
+
+.profRev-assistance {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+
+/* Next Button */
+
+.profRev-btn-container {
+    text-align: center;
+}
+
+.profRev-nextBtn {
+    padding: 12px 35px;
+    border-radius: 25px;
+    border: 2px solid #4a6a27;
+    background: none;
+    color: #4a6a27;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.profRev-nextBtn:hover {
+    background: #8cc63f;
+    color: #fff;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .profRev-heading {
+        font-size: 22px;
+    }
+    .profRev-timeBox {
+        min-width: 70px;
+        padding: 10px 8px;
+    }
+    .profRev-timeNum {
+        font-size: 24px;
+    }
+    .profRev-nextBtn {
+        padding: 10px 25px;
+    }
+}
+
+@media (max-width:480px) {
+    .profRev-btn-container,
+    .profRev-btn-container button {
+        width: 100%;
+    }
+}

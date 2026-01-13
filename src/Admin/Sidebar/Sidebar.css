@@ -1,0 +1,600 @@
+/* Combined Sidebar & Header Styles */
+
+:root {
+    --sid-primary: #8CC63F;
+    --sid-primary-dark: #4A6A27;
+    --sid-primary-light: #a3d45f;
+    --sid-white: #ffffff;
+    --sid-gray-light: #f8fafc;
+    --sid-gray: #64748b;
+    --sid-gray-dark: #334155;
+    --sid-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --sid-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Header Styles */
+
+.sid-header-main {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--sid-white);
+    box-shadow: var(--sid-shadow);
+    z-index: 1000;
+    height: 70px;
+    border-bottom: 2px solid var(--sid-primary);
+}
+
+.sid-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.sid-header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 0 1 auto;
+}
+
+.sid-header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.sid-logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.sid-logo-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--sid-primary-dark);
+    background: linear-gradient(135deg, var(--sid-primary), var(--sid-primary-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* Search Bar */
+
+.sid-header-search {
+    flex: 0 1 500px;
+    display: flex;
+    justify-content: center;
+}
+
+.sid-search-wrapper {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--sid-primary);
+    border-radius: 12px;
+    padding: 8px 16px;
+    width: 100%;
+    background: var(--sid-white);
+    transition: all 0.3s ease;
+}
+
+.sid-search-wrapper:focus-within {
+    border-color: var(--sid-primary-dark);
+    box-shadow: 0 0 0 3px rgba(140, 198, 63, 0.2);
+}
+
+.sid-search-icon {
+    color: var(--sid-primary-dark);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.sid-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 4px;
+    font-size: 1rem;
+    background: transparent;
+    color: var(--sid-gray-dark);
+}
+
+.sid-search-input::placeholder {
+    color: var(--sid-gray);
+}
+
+
+/* Header Right Section */
+
+.sid-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 0 1 auto;
+}
+
+
+/* Hamburger Button - Only on mobile */
+
+.sid-hamburger-btn {
+    background: var(--sid-primary);
+    color: var(--sid-white);
+    border: none;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--sid-shadow);
+    transition: all 0.3s ease;
+}
+
+.sid-hamburger-btn:hover {
+    background: var(--sid-primary-dark);
+}
+
+
+/* Icons - Only on desktop */
+
+.sid-icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--sid-gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--sid-gray-dark);
+}
+
+.sid-icon-btn:hover {
+    background: var(--sid-primary);
+    color: var(--sid-white);
+}
+
+.sid-chat-icon,
+.sid-bell-icon,
+.sid-settings-icon {
+    transition: all 0.3s ease;
+}
+
+
+/* User Profile */
+
+.sid-user-profile {
+    position: relative;
+}
+
+.sid-user-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--sid-gray-light);
+    min-width: 180px;
+}
+
+.sid-user-container:hover {
+    background: #e2e8f0;
+}
+
+.sid-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--sid-primary);
+}
+
+.sid-user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.sid-user-name {
+    font-weight: 600;
+    color: var(--sid-gray-dark);
+    font-size: 0.9rem;
+}
+
+.sid-user-role {
+    font-size: 0.8rem;
+    color: var(--sid-gray);
+}
+
+.sid-user-arrow {
+    color: var(--sid-gray);
+    transition: transform 0.3s ease;
+}
+
+.sid-user-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: var(--sid-white);
+    border-radius: 12px;
+    box-shadow: var(--sid-shadow-lg);
+    padding: 8px;
+    min-width: 200px;
+    z-index: 1002;
+    border: 1px solid #e2e8f0;
+}
+
+.sid-user-menu-item {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    color: var(--sid-gray-dark);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sid-user-menu-item:hover {
+    background: var(--sid-gray-light);
+    color: var(--sid-primary-dark);
+}
+
+.sid-user-menu-divider {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 8px 0;
+}
+
+.sid-user-menu-logout {
+    color: #dc2626;
+}
+
+.sid-user-menu-logout:hover {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+
+/* Overlay */
+
+.sid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+}
+
+
+/* Sidebar Styles */
+
+.sid-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: var(--sid-primary);
+    color: var(--sid-white);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+
+/* Mobile Sidebar - Covers entire screen */
+
+.sid-sidebar-mobile {
+    width: 100%;
+    max-width: 320px;
+}
+
+
+/* Mobile Header inside Sidebar */
+
+.sid-sidebar-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--sid-primary);
+}
+
+.sid-sidebar-mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sid-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--sid-white);
+    border: none;
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sid-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+
+/* Desktop Sidebar Header */
+
+.sid-sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sid-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sid-sidebar-logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--sid-white);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sid-primary);
+    font-weight: bold;
+    font-size: 18px;
+    box-shadow: var(--sid-shadow);
+}
+
+.sid-sidebar-logo-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--sid-white);
+}
+
+.sid-nav {
+    flex: 1;
+    padding: 16px 0;
+}
+
+.sid-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sid-menu-item {
+    margin: 4px 12px;
+}
+
+.sid-menu-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    overflow: hidden;
+}
+
+.sid-menu-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--sid-white);
+    transform: translateX(4px);
+}
+
+.sid-menu-link-active {
+    background: var(--sid-white);
+    color: var(--sid-primary-dark);
+    box-shadow: var(--sid-shadow);
+}
+
+.sid-menu-link-active:hover {
+    background: var(--sid-white);
+    color: var(--sid-primary-dark);
+    transform: translateX(4px);
+}
+
+.sid-menu-icon-wrapper {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.sid-menu-icon {
+    transition: transform 0.3s ease;
+}
+
+.sid-menu-link:hover .sid-menu-icon {
+    transform: scale(1.1);
+}
+
+.sid-menu-link-active .sid-menu-icon {
+    color: var(--sid-primary-dark);
+}
+
+.sid-menu-text {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.sid-active-indicator {
+    position: absolute;
+    right: 12px;
+    width: 8px;
+    height: 8px;
+    background: var(--sid-primary-dark);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.sid-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sid-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--sid-white);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.sid-logout-btn:hover {
+    background: var(--sid-white);
+    color: var(--sid-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--sid-shadow);
+}
+
+
+/* Responsive Design */
+
+@media (min-width: 768px) {
+    .sid-sidebar {
+        top: 0;
+        height: 100vh;
+    }
+    .sid-header-container {
+        padding: 0 32px;
+    }
+    .sid-main-content {
+        margin-left: 280px;
+    }
+}
+
+@media (max-width: 767px) {
+    .sid-sidebar {
+        width: 100%;
+        max-width: 320px;
+    }
+    .sid-header-container {
+        padding: 0 16px;
+        gap: 12px;
+    }
+    .sid-header-left {
+        gap: 12px;
+    }
+    .sid-logo-text {
+        display: none;
+    }
+    .sid-header-search {
+        flex: 1;
+        min-width: 0;
+    }
+    .sid-search-wrapper {
+        padding: 6px 12px;
+    }
+    .sid-search-input {
+        font-size: 0.9rem;
+        width: 100%;
+    }
+    .sid-search-input::placeholder {
+        font-size: 0.8rem;
+    }
+    .sid-user-info {
+        display: none;
+    }
+    .sid-user-container {
+        min-width: auto;
+        padding: 8px;
+    }
+    .sid-header-right {
+        gap: 8px;
+    }
+    .sid-main-content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .sid-header-container {
+        padding: 0 12px;
+    }
+    .sid-search-input::placeholder {
+        content: "Search...";
+        width: 100%;
+    }
+    .sid-user-container {
+        padding: 6px;
+    }
+    .sid-user-avatar {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+
+/* Scrollbar Styling */
+
+.sid-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sid-sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.sid-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.sid-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
