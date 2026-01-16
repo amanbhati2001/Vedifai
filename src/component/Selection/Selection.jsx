@@ -40,7 +40,7 @@ const Select = () => {
 
       {/* Website Link */}
       <p className="sel-website-link">
-        <a href="https://www.example.com">www.example.com</a>
+        <a href="/admin">Admin</a>
       </p>
     </section>
   );

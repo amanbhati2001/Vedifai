@@ -41,11 +41,11 @@ const Login = () => {
       </div>
 
       {/* Google login */}
-      <div className="log-google">
+      {/* <div className="log-google">
         <a className="log-google-btn" href="/otp">
           <img src="./assets/images/google.png" alt="Google Logo" />
         </a>
-      </div>
+      </div> */}
 
       {/* Footer */}
       <p className="log-footer">

@@ -15,6 +15,8 @@ import Permit from "./Permission/Permit";
 import RelationshipManager from "./Relationship/Relationship";
 import InstructorOnboarding from "./Onboarding/Onboarding";
 import Communication from "../component/Chat/Chat";
+import { Link } from "react-router-dom";
+
 
 function Admin() {
   return (

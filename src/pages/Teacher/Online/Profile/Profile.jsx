@@ -278,7 +278,7 @@ const OnlineTeacher = () => {
           className="tp-nav-icon"
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          onClick={() => handleNavigation("/documents")}
+          onClick={() => handleNavigation("/Growth")}
         >
           <FileText />
         </motion.div>

@@ -11,11 +11,11 @@ import EthicStart from "./pages/Teacher/Test/Ethic/Ethic";
 import EthicTimeout from "./pages/Teacher/Test/Time-out/Time";
 import EthicMCQ from "./pages/Teacher/Test/MCQ/MCQ";
 import SubmitPage from "./pages/Teacher/Test/Submit/Submit";
-import Fail from "./pages/Teacher/Test/Result/Fail/Fail";
+import Fail from "./pages/Teacher/Test/Result/pass/pass";
 import Pass from "./pages/Teacher/Test/Result/Pass/Pass";
 import Profile from "./pages/Teacher/Profile/Profile";
 import ProfileReview from "./pages/Teacher/Profile/Profilereview/ProfileReview";
-import TeacherProfile from "./pages/Teacher/Offline/profile/profile";
+import TeacherProfile from "./pages/Teacher/online/profile/profile";
 import Notification from "./pages/Teacher/Offline/Notification/Notification";
 import ChatProfile from "./pages/Teacher/Chat/ChatProfile/ChatProfile";
 import Schedule from "./pages/Teacher/Schedule/Schedule";
@@ -43,7 +43,10 @@ import Recharge from "./pages/Parent/Payment/Recharge";
 import PRequest from "./pages/Parent/Permission/Request";
 import StudentPerformance from "./pages/Parent/Performance/Student-Performance";
 import CourseViewDashboard from "./pages/Parent/Performance/ViewCourse";
-import StudentOnline from "./pages/Student/Online/Profile/Profile";
+// import StudentOnline from "./pages/Student/Online/Profile/Profile";
+import StudentOnline from "./pages/Teacher/Reels/Detail/Detail";
+
+
 import StudentLog from "./pages/Student/Log/Log";
 import StudentOffline from "./pages/Student/Offline/Profile";
 import AssignmentSubmit from "./pages/Student/Online/Assignment/sub-assignment";
@@ -55,12 +58,22 @@ import Admin from "./Admin/Admin";
 import Reels from "./pages/Teacher/Reels/Reels";
 import Ram from "./pages/RelationshipManager/Ram";
 
+import ReelFeedPage from "./pages/Teacher/Online/Profile/Reels/Reelss";
+import ReelCreator from "./pages/Teacher/Online/Profile/Reels/Reelss";
+import TeacherGrowth from "./pages/Teacher/Online/Profile/Growth/TeacherGrowth";
+import Home from "./pages/Teacher/Reels/Detail/Detail";
+import Videos from "./pages/Teacher/Online/Profile/Reels/Reelss";
+import Growth from "./pages/Teacher/Online/Profile/Growth/TeacherGrowth";
+import Classes from "./pages/Teacher/Chat/ChatProfile/ChatProfile";
+
+
+
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Welcome />}/>
+        <Route path="/" element={<Welcome />} />
         <Route path="/login" element={<Login />} />
         <Route path="/otp" element={<OTP />} />
         <Route path="/select" element={<Select />} />
@@ -111,8 +124,22 @@ function App() {
         <Route path="/my-grades" element={<MyGrades />} />
         <Route path="/downloads" element={<DownloadCenter />} />
         <Route path="/ai-tutor" element={<AITutor />} />
-         <Route path="/ram/*" element={<Ram />} />
-            <Route path="/admin/*" element={<Admin />} />
+        <Route path="/ram/*" element={<Ram />} />
+        <Route path="/admin/*" element={<Admin />} />
+
+        
+
+
+        <Route path="/" element={<ReelFeedPage />} />
+        <Route path="/create" element={<ReelCreator />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/growth" element={<TeacherGrowth />} />
+        <Route path="/home" element={<Home />} />
+        <Route path="/videos" element={<Videos />} />
+        <Route path="/Growth" element={<Growth />} />
+
+        <Route path="/classes" element={<Classes />} />
+
       </Routes>
     </>
   );

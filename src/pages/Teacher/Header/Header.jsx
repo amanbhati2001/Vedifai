@@ -20,7 +20,7 @@ const Header = () => {
         {/* Search Bar */}
         <div className="head-search">
           <input
-            type="text"
+            type="text" 
             placeholder="Search here..."
             className="head-search-input"
           />
@@ -34,10 +34,13 @@ const Header = () => {
             <span className="head-notify-dot"></span>
           </div>
           <div className="head-icon">
-            <MessageCircle className="head-icon-inner" />
-          </div>
+            <a href="chat-profile">
+    <MessageCircle className="head-icon-inner" />
+    </a>
+</div>
+
           <div className="head-icon">
-<a href="teacher-profile">            <User className="head-icon-inner" /></a>
+            <a href="teacher-profile">            <User className="head-icon-inner" /></a>
           </div>
         </div>
       </div>

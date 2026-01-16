@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import Header from '../../Header/Header';
+import Profile from '../../Profile/Profile';
 
 const TeacherProfile = () => {
   const containerRef = useRef(null);
@@ -27,7 +29,7 @@ const TeacherProfile = () => {
     location: 'Delhi, India',
     languages: ['English', 'Hindi'],
     availability: 'Mon-Sat, 9 AM - 9 PM',
-    
+
     bio: `Passionate mathematics educator with a mission to make complex concepts simple and accessible. Former IIT Delhi professor turned online educator, I've helped over 3000 students crack competitive exams including JEE Advanced, NEET, and various Olympiads.
 
 My teaching philosophy centers around building strong fundamentals and developing problem-solving intuition. I believe every student can master mathematics with the right guidance and practice methodology.`,
@@ -158,7 +160,9 @@ My teaching philosophy centers around building strong fundamentals and developin
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-white">
+
+      <Header />
       {/* Hero Section with Parallax */}
       <section ref={containerRef} className="relative h-[70vh] sm:h-[80vh] overflow-hidden">
         {/* Background Image with Parallax */}
@@ -173,10 +177,10 @@ My teaching philosophy centers around building strong fundamentals and developin
         </motion.div>
 
         {/* Gradient Overlays with Brand Colors */}
-        <div 
+        <div
           className="absolute inset-0"
           style={{
-            background: `linear-gradient(to bottom, transparent 0%, #4A6A2790 50%, #4A6A27 100%)`
+            background: `linear-gradient(to bottom, transparent 0%, rgba(139,195,74,0.5) 50%, #8BC34A 100%)`
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
@@ -203,11 +207,14 @@ My teaching philosophy centers around building strong fundamentals and developin
                   />
                 </div>
                 {/* Verified Badge */}
-                <div 
+                <div
                   className="absolute -bottom-2 -right-2 w-12 h-12 rounded-full flex items-center justify-center shadow-lg"
-                  style={{ backgroundColor: '#8CC63F' }}
+
+                  style={{ backgroundColor: '#8BC34A' }}
                 >
-                  <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-7 h-7 text-gray-900
+
+" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
@@ -221,47 +228,48 @@ My teaching philosophy centers around building strong fundamentals and developin
                   transition={{ duration: 0.6, delay: 0.2 }}
                   className="flex flex-wrap items-center gap-3 mb-3"
                 >
-                  <span 
-                    className="px-4 py-1.5 rounded-full text-xs font-bold text-white"
-                    style={{ backgroundColor: '#8CC63F' }}
+                  <span
+                    className="px-4 py-1.5 rounded-full text-xs font-bold text-gray-900
+
+"
+
+                    style={{ backgroundColor: '#8BC34A' }}
                   >
                     ✓ Verified Expert
                   </span>
-                  <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 backdrop-blur-xl border border-white/20 text-white">
+                  <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 backdrop-blur-xl border border-white/20 text-gray-900
+
+">
                     {teacher.experience} Experience
                   </span>
                 </motion.div>
 
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-3 leading-tight"
-                >
-                  {teacher.name}
-                </motion.h1>
+              <motion.h1
+  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-3 leading-tight text-white"
+>
+  {teacher.name}
+</motion.h1>
 
                 <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                  className="text-xl sm:text-2xl font-bold mb-4"
-                  style={{ color: '#8CC63F' }}
-                >
-                  {teacher.expertise}
-                </motion.p>
+  className="text-xl sm:text-2xl font-bold mb-4 text-white"
+>
+  {teacher.expertise}
+</motion.p>
+
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 }}
-                  className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-white/80"
+                  className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-white"
+
                 >
                   <div className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
-                    <span className="font-bold">{teacher.rating}</span>
+                    <span className="font-bold text-white">{teacher.rating}</span>
+
                     <span>({teacher.totalReviews} reviews)</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -285,18 +293,17 @@ My teaching philosophy centers around building strong fundamentals and developin
                   transition={{ duration: 0.6, delay: 0.6 }}
                   className="flex flex-wrap gap-3 mt-6"
                 >
-                  <button 
-                    className="px-8 py-3 rounded-full text-white font-bold hover:scale-105 transition-all duration-300 shadow-lg"
-                    style={{ 
-                      background: `linear-gradient(135deg, #8CC63F, #4A6A27)`,
-                      boxShadow: '0 10px 30px rgba(140, 198, 63, 0.3)'
-                    }}
-                  >
-                    Book a Session 🚀
-                  </button>
-                  <button className="px-8 py-3 rounded-full bg-white/10 backdrop-blur-xl border-2 border-white/20 text-white font-bold hover:bg-white/20 transition-all duration-300">
-                    Message
-                  </button>
+                  <button
+  className="px-8 py-3 rounded-full text-black font-bold"
+  style={{ background: `linear-gradient(135deg, #8BC34A, #8BC34A)` }}
+>
+  Book a Session 🚀
+</button>
+
+                  <button className="px-8 py-3 rounded-full bg-white/10 border-2 border-white/20 text-black font-bold">
+  Message
+</button>
+
                 </motion.div>
               </div>
             </div>
@@ -306,7 +313,7 @@ My teaching philosophy centers around building strong fundamentals and developin
 
       {/* Main Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-12 sm:py-16">
-        
+
         {/* Stats Section */}
         <motion.section
           initial={{ opacity: 0, y: 30 }}
@@ -328,22 +335,30 @@ My teaching philosophy centers around building strong fundamentals and developin
           transition={{ duration: 0.6 }}
           className="mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900
+
+ mb-6">
             About Me 👋
           </h2>
           <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-8">
-            <p className="text-white/90 text-base sm:text-lg leading-relaxed mb-6 whitespace-pre-line">
+            <p className="text-gray-900
+
+/90 text-base sm:text-lg leading-relaxed mb-6 whitespace-pre-line">
               {teacher.bio}
             </p>
-            <div 
+            <div
               className="p-6 rounded-2xl border-l-4"
-              style={{ 
+              style={{
                 backgroundColor: 'rgba(140, 198, 63, 0.1)',
                 borderColor: '#8CC63F'
               }}
             >
-              <p className="text-sm font-semibold text-white/60 mb-2">Teaching Philosophy</p>
-              <p className="text-white/90 leading-relaxed italic">
+              <p className="text-sm font-semibold text-gray-900
+
+/60 mb-2">Teaching Philosophy</p>
+              <p className="text-gray-900
+
+/90 leading-relaxed italic">
                 "{teacher.teachingPhilosophy}"
               </p>
             </div>
@@ -358,7 +373,9 @@ My teaching philosophy centers around building strong fundamentals and developin
           transition={{ duration: 0.6 }}
           className="mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900
+
+ mb-6">
             Achievements & Credentials 🏆
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -379,8 +396,12 @@ My teaching philosophy centers around building strong fundamentals and developin
                 >
                   {achievement.icon}
                 </motion.div>
-                <h3 className="text-white font-bold mb-2">{achievement.title}</h3>
-                <p className="text-white/60 text-sm">{achievement.description}</p>
+                <h3 className="text-gray-900
+
+ font-bold mb-2">{achievement.title}</h3>
+                <p className="text-gray-900
+
+/60 text-sm">{achievement.description}</p>
               </motion.div>
             ))}
           </div>
@@ -394,7 +415,9 @@ My teaching philosophy centers around building strong fundamentals and developin
           transition={{ duration: 0.6 }}
           className="mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900
+
+ mb-6">
             Certifications 📜
           </h2>
           <div className="grid sm:grid-cols-2 gap-4">
@@ -407,15 +430,20 @@ My teaching philosophy centers around building strong fundamentals and developin
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="flex items-center gap-3 p-4 bg-gradient-to-r from-white/5 to-transparent border border-white/10 rounded-xl hover:border-white/20 transition-colors duration-300"
               >
-                <div 
+                <div
                   className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: '#8CC63F' }}
+
+                  style={{ backgroundColor: '#8BC34A' }}
                 >
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-gray-900
+
+" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                   </svg>
                 </div>
-                <span className="text-white/90 font-medium">{cert}</span>
+                <span className="text-gray-900
+
+/90 font-medium">{cert}</span>
               </motion.div>
             ))}
           </div>
@@ -430,10 +458,12 @@ My teaching philosophy centers around building strong fundamentals and developin
           className="mb-12 sm:mb-16"
         >
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900
+
+">
               My Courses 📚
             </h2>
-            <button 
+            <button
               className="text-sm font-semibold hover:opacity-80 transition-opacity"
               style={{ color: '#8CC63F' }}
             >
@@ -448,7 +478,9 @@ My teaching philosophy centers around building strong fundamentals and developin
               onClick={() => scroll('left')}
               className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-black/90 backdrop-blur-sm border border-white/20 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 -translate-x-6"
             >
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-gray-900
+
+" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
@@ -457,7 +489,9 @@ My teaching philosophy centers around building strong fundamentals and developin
               onClick={() => scroll('right')}
               className="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 items-center justify-center rounded-full bg-black/90 backdrop-blur-sm border border-white/20 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110 translate-x-6"
             >
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-gray-900
+
+" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
@@ -490,12 +524,15 @@ My teaching philosophy centers around building strong fundamentals and developin
                         className="w-full h-full object-cover group-hover/card:scale-110 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      
+
                       {/* Level Badge */}
                       <div className="absolute top-3 right-3">
-                        <span 
-                          className="px-3 py-1 rounded-full text-xs font-bold text-white"
-                          style={{ backgroundColor: '#8CC63F' }}
+                        <span
+                          className="px-3 py-1 rounded-full text-xs font-bold text-gray-900
+
+"
+
+                          style={{ backgroundColor: '#8BC34A' }}
                         >
                           {course.level}
                         </span>
@@ -506,14 +543,19 @@ My teaching philosophy centers around building strong fundamentals and developin
                         <svg className="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
-                        <span className="text-white text-xs font-semibold">{course.rating}</span>
+                        <span className="text-gray-900
+
+ text-xs font-semibold">{course.rating}</span>
                       </div>
 
                       {/* Hover Enroll Button */}
                       <div className="absolute inset-0 flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
-                        <button 
-                          className="px-6 py-3 rounded-full text-white font-bold hover:scale-110 transition-transform duration-300"
-                          style={{ backgroundColor: '#8CC63F' }}
+                        <button
+                          className="px-6 py-3 rounded-full text-gray-900
+
+ font-bold hover:scale-110 transition-transform duration-300"
+
+                          style={{ backgroundColor: '#8BC34A' }}
                         >
                           Enroll Now
                         </button>
@@ -522,10 +564,14 @@ My teaching philosophy centers around building strong fundamentals and developin
 
                     {/* Course Info */}
                     <div className="p-5">
-                      <h3 className="text-lg font-bold text-white mb-2 line-clamp-2">
+                      <h3 className="text-lg font-bold text-gray-900
+
+ mb-2 line-clamp-2">
                         {course.title}
                       </h3>
-                      <div className="flex items-center justify-between text-sm text-white/60 mb-3">
+                      <div className="flex items-center justify-between text-sm text-gray-900
+
+/60 mb-3">
                         <span>{course.duration}</span>
                         <span>{course.students} students</span>
                       </div>
@@ -549,7 +595,9 @@ My teaching philosophy centers around building strong fundamentals and developin
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900
+
+ mb-6">
             What Students Say 💬
           </h2>
           <div className="grid md:grid-cols-3 gap-6">
@@ -573,14 +621,16 @@ My teaching philosophy centers around building strong fundamentals and developin
                 </div>
 
                 {/* Quote */}
-                <p className="text-white/90 mb-4 leading-relaxed italic">
+                <p className="text-gray-900
+
+/90 mb-4 leading-relaxed italic">
                   "{testimonial.text}"
                 </p>
 
                 {/* Result Badge */}
-                <div 
+                <div
                   className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full mb-4"
-                  style={{ 
+                  style={{
                     backgroundColor: 'rgba(140, 198, 63, 0.1)',
                     border: '1px solid rgba(140, 198, 63, 0.3)'
                   }}
@@ -601,8 +651,12 @@ My teaching philosophy centers around building strong fundamentals and developin
                     className="w-12 h-12 rounded-full object-cover ring-2 ring-white/20"
                   />
                   <div>
-                    <div className="text-white font-semibold">{testimonial.name}</div>
-                    <div className="text-white/60 text-sm">Class of {testimonial.year}</div>
+                    <div className="text-gray-900
+
+ font-semibold">{testimonial.name}</div>
+                    <div className="text-gray-900
+
+/60 text-sm">Class of {testimonial.year}</div>
                   </div>
                 </div>
               </motion.div>
@@ -618,14 +672,14 @@ My teaching philosophy centers around building strong fundamentals and developin
           transition={{ duration: 0.6 }}
           className="mt-16 text-center"
         >
-          <div 
+          <div
             className="rounded-3xl p-8 sm:p-12 relative overflow-hidden"
             style={{
               background: `linear-gradient(135deg, #4A6A27, #8CC63F)`
             }}
           >
             {/* Background Pattern */}
-            <div 
+            <div
               className="absolute inset-0 opacity-10"
               style={{
                 backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
@@ -634,17 +688,23 @@ My teaching philosophy centers around building strong fundamentals and developin
             />
 
             <div className="relative z-10">
-              <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl font-black text-gray-900
+
+ mb-4">
                 Ready to Start Learning? 🚀
               </h2>
-              <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg text-gray-900
+
+/90 mb-8 max-w-2xl mx-auto">
                 Book your first session now and experience personalized learning that actually works
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button className="px-10 py-4 rounded-full bg-white text-black font-bold text-lg hover:scale-105 transition-all duration-300 shadow-xl">
                   Book Free Demo Class
                 </button>
-                <button className="px-10 py-4 rounded-full bg-white/10 backdrop-blur-xl border-2 border-white/30 text-white font-bold text-lg hover:bg-white/20 transition-all duration-300">
+                <button className="px-10 py-4 rounded-full bg-white/10 backdrop-blur-xl border-2 border-white/30 text-gray-900
+
+ font-bold text-lg hover:bg-white/20 transition-all duration-300">
                   View Availability
                 </button>
               </div>
@@ -671,7 +731,7 @@ const StatCounter = ({ stat, index }) => {
     const animate = (currentTime) => {
       if (!startTime) startTime = currentTime;
       const progress = Math.min((currentTime - startTime) / duration, 1);
-      
+
       const easeOutQuart = 1 - Math.pow(1 - progress, 4);
       setCount(Math.floor(easeOutQuart * stat.value));
 
@@ -693,7 +753,7 @@ const StatCounter = ({ stat, index }) => {
       whileHover={{ scale: 1.05, y: -5 }}
       className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center"
     >
-      <div 
+      <div
         className="text-4xl sm:text-5xl font-black mb-2"
         style={{
           background: 'linear-gradient(135deg, #8CC63F, #4A6A27)',
@@ -704,7 +764,9 @@ const StatCounter = ({ stat, index }) => {
       >
         {count.toLocaleString()}{stat.suffix}
       </div>
-      <p className="text-white/70 text-sm font-medium">{stat.label}</p>
+      <p className="text-gray-900
+
+/70 text-sm font-medium">{stat.label}</p>
     </motion.div>
   );
 };

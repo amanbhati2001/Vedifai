@@ -187,9 +187,10 @@ const ChatProfile = () => {
         <button className="px-4 py-1.5 bg-white text-green-600 rounded-lg text-sm font-medium shadow-sm">
           Students
         </button>
-        <button className="px-4 py-1.5 text-white rounded-lg text-sm font-medium hover:bg-green-400 transition-colors">
-          Admin
-        </button>
+       <button className="px-4 py-1.5 bg-white text-green-600 rounded-lg text-sm font-medium shadow-sm">
+  Relationship Manager
+</button>
+
       </div>
 
       {/* Messages */}
@@ -269,7 +270,8 @@ const ChatProfile = () => {
         </div>
         <div className="flex-1">
           <h2 className="font-semibold text-white">{selectedChat?.name}</h2>
-          <p className="text-xs text-green-100">Admin Chat</p>
+          <p className="text-xs text-green-100">Relationship Manager</p>
+
         </div>
       </div>
 
@@ -303,7 +305,7 @@ const ChatProfile = () => {
             {msg.sender === 'admin' && (
               <div className="flex items-start gap-2 justify-end">
                 <div className="text-right">
-                  <p className="text-xs text-gray-500 mb-1">Admin</p>
+                  <p className="text-xs text-gray-500 mb-1">Relationship Manager</p>
                   <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-2xl rounded-tr-sm px-4 py-2 shadow-sm max-w-xs">
                     <p className="text-white">{msg.text}</p>
                   </div>
