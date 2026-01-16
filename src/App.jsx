@@ -13,7 +13,9 @@ import EthicMCQ from "./pages/Teacher/Test/MCQ/MCQ";
 import SubmitPage from "./pages/Teacher/Test/Submit/Submit";
 import Fail from "./pages/Teacher/Test/Result/pass/pass";
 import Pass from "./pages/Teacher/Test/Result/Pass/Pass";
-import Profile from "./pages/Teacher/Profile/Profile";
+// import Profile from "./pages/Teacher/Profile/Profile";
+import Profile from "./pages/Teacher/Online/Profile/Profile";
+
 import ProfileReview from "./pages/Teacher/Profile/Profilereview/ProfileReview";
 import TeacherProfile from "./pages/Teacher/online/profile/profile";
 import Notification from "./pages/Teacher/Offline/Notification/Notification";
